@@ -1,0 +1,104 @@
+/* Cambia como se ve todo el contenido de la pagina */
+* {
+    box-sizing: border-box;
+}
+/* Cambia del body la fuente, el color de la fuente y el background */
+body {
+    font-family: Segoe UI, Tahoma, sans-serif;
+    color: #1e293b ;
+    background-color: #f8fafc;
+}
+/* Cambia el background, el margin y el padding de caja  aviso,
+y se ve de color rosa flojo porque tiene el estilo en linea que tiene mas prioridad que el style interno y externo. 
+Si se añade !important en el externo, ganaria el externo, se veria de color azul claro, porque tiene el !important.*/
+.caixa-avis {
+    background-color: #dbeafe;
+    margin-bottom: 20px;
+    padding: 15px;
+ }
+/* Cambia color y el padding de la cabecera */
+#capcalera {
+    text-align: center;
+    color: white;
+    background-color: #0f172a;
+    padding: 20px;
+}
+/* Cambia como se ve y el margen */
+.menu li{
+    display: inline-block;
+    margin-right: 15px;
+}
+/* Cambia la anchura y el margen */
+#contingut {
+    width: 85%;
+    max-width: 900px;
+    margin: 20px auto;
+}
+/* Cambia el fondo, añade borde con color y cambia el padding y el margen */
+.fitxa {
+    background-color: white;
+    border: 2px solid #cbd5e1;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+/* Cambia como se ve, el fondo, el padding y border redondos */
+.etiqueta-inline {
+     display: inline-block;
+     background-color: #e2e8f0; 
+     padding: 2px 8px;
+     border-radius: 4px;
+}
+/* Se añade padding, se quita el subrallado y se cambia de color el fondo */
+nav a {
+    padding: 8px 12px;
+    text-decoration: none;
+    color: white;
+}
+/* Se le aplica todos los cambios a la seccion que sea hija de contenido */
+#contingut > section{
+    background-color: white;
+    padding: 25px;
+}
+
+/* Solo se aplica al parrafo siguiente del H2 */
+h2 + p {
+    font-weight: bold;
+    color:  #0284c7;
+}
+/* Se aplica a todos los parrafos despues del h2 */
+h2 ~ p{
+    font-size: 1.05rem;
+}
+/* Se le aplica a todos los links que se abren en una pestaña nueva */
+a[target="_blank"] {
+    font-weight: bold;
+    color: #15803d;
+}
+/* Apunta a todos los que tenga al final un .pdf */
+[href$=".pdf"] {
+  color: #b91c1c;
+}
+/* Selecciona todos los links que se pueden pasar por encima y le pone un fondo azul y los bordes redondos. */
+nav a:hover{
+    background-color: #334155;
+    border-radius: 4px;
+}
+/* Quita un margen y añade borde de color azul a la izquierda*/
+.fitxa:last-child {
+    margin-bottom: 0;
+    border-left: 6px solid #0284c7;
+}
+/* Añade un icono de flecha antes de los titulos de las fichas */
+.fitxa h3::before { 
+    content: "▸ "; 
+    color: #0284c7; 
+}
+/* Añade un texto [PDF]al final de todos los enlaces que contengan un pdf . */
+[href$=".pdf"]::after {
+  content: " [PDF]";
+}
+/* Estiliza la primera letra */
+.intro::first-letter{
+    font-size: 1.5rem;
+    color: #0284c7;
+}
