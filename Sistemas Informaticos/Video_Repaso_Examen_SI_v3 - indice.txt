@@ -1,0 +1,20 @@
+﻿Duración total: 26:12
+
+00:00  Introducción
+00:41  1 · Tipos de sistemas operativos
+02:54  2 · Tareas del sistema operativo
+04:28  Procesos y planificación
+06:19  5 · Virtualización
+08:32  6 · MBR y GPT
+10:46  7 · VirtualBox
+11:46  Chuleta de teoría
+12:27  3·4 · Ejercicios de planificación
+13:23  Ejercicio 1 · FIFO
+15:24  Ejercicio 2 · FIFO
+16:27  Ejercicio 3 · SJF
+17:59  Ejercicio 4 · SRTF
+19:47  Ejercicio 5 · Prioridad
+21:03  Ejercicio 6 · Prioridad expulsiva
+22:16  Ejercicio 7 · Round Robin
+23:53  Examen · Round Robin
+25:40  Resumen y comparativa

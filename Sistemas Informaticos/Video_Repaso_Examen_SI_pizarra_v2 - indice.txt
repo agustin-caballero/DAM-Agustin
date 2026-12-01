@@ -1,0 +1,12 @@
+﻿Duración total: 16:36
+
+00:00  Introducción
+00:30  1 · Tipos de sistemas operativos
+02:41  2 · Tareas del sistema operativo
+04:03  Fórmulas de planificación
+04:41  3 · Ejercicio SRTF
+07:28  4 · Ejercicio Round Robin
+10:20  5 · Virtualización
+12:32  6 · MBR y GPT
+14:46  7 · VirtualBox
+15:45  Chuleta final

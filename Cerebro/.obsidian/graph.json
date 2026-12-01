@@ -1,0 +1,13 @@
+{
+  "colorGroups": [
+    { "query": "file:\"🧠 Inicio\"", "color": { "a": 1, "rgb": 15844367 } },
+    { "query": "path:01-Proyectos/Roblox-MiJuego", "color": { "a": 1, "rgb": 15158332 } },
+    { "query": "path:02-Areas/DAM", "color": { "a": 1, "rgb": 3447003 } },
+    { "query": "path:01-Proyectos/Otros-Proyectos", "color": { "a": 1, "rgb": 3066993 } },
+    { "query": "path:03-Recursos", "color": { "a": 1, "rgb": 10181046 } },
+    { "query": "path:00-Inbox", "color": { "a": 1, "rgb": 15965202 } }
+  ],
+  "search": "-path:_Plantillas",
+  "showTags": false,
+  "showOrphans": true
+}
