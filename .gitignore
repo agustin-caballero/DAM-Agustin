@@ -1,1 +1,6 @@
 *.mp4
+
+# Obsidian: estado de ventanas, cambia cada vez que abres el vault
+Cerebro/.obsidian/workspace*.json
+Cerebro/.obsidian/cache
+Cerebro/.trash/

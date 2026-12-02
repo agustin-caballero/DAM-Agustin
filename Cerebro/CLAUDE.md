@@ -1,2 +1,4 @@
 # Claude
-Lee y sigue [[AGENTS]] (`AGENTS.md`). Ahí están todas las instrucciones de este vault.
+Todas las instrucciones de este vault están en [[AGENTS]] y se cargan aquí:
+
+@AGENTS.md
