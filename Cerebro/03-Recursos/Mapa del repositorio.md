@@ -33,6 +33,7 @@ Los `.mp4` solo existen en este PC (no se suben a Git).
 | `Bases de Datos/Examen 13-11-2026/Repaso Bases de Datos - examen 13-11-2026.html` | 106 KB | [[Bases de Datos]] |
 | `Bases de Datos/Examen 13-11-2026/er model.pdf` | 400 KB | [[Bases de Datos]] |
 | `Bases de Datos/er_hotel.drawio` | 17 KB | [[Práctica ER Hotel]] |
+| `Bases de Datos/Unit 2.75 Normalization.pptx` | 3.8 MB | [[Normalización 1NF a 3NF]] |
 
 ## Cosas
 | Archivo | Tamaño | Nota |
@@ -76,6 +77,24 @@ Los `.mp4` solo existen en este PC (no se suben a Git).
 | `Lenguaje de Marcas/T2-6/bootstrap.html` | 2 KB | [[Lenguaje de Marcas]] |
 | `Lenguaje de Marcas/T2-6/dashboard.html` | 3 KB | [[Lenguaje de Marcas]] |
 | `Lenguaje de Marcas/T2-6/layout.css` | 1 KB | [[Lenguaje de Marcas]] |
+
+## Minecraft - Project Ozone Lite
+| Archivo | Tamaño | Nota |
+|---|---|---|
+| `Minecraft - Project Ozone Lite/01 - Fase 0 - Empezar hoy.md` | 2 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/02 - Fase 1 - Mekanism.md` | 8 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/03 - Fase 2 - Recursos y Welcome To Lite.md` | 6 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/04 - Fase 3 - Mystical Agriculture y Supremium.md` | 9 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/05 - Fase 4 - Botania.md` | 4 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/06 - Fase 5 - EnderIO y jetpacks.md` | 3 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/07 - Fase 6 - Applied Energistics 2.md` | 3 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/08 - Fase 7 - Energia (reactor y solares).md` | 2 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/09 - Donde sale cada recurso.md` | 3 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/10 - Fase 8 - Draconic Evolution.md` | 3 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/11 - Fase 9 - ProjectE.md` | 5 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/12 - Fase 10 - Avaritia (final).md` | 2 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/13 - Anexo - Recetas que cambia el modpack.md` | 5 KB | [[Project Ozone Lite]] |
+| `Minecraft - Project Ozone Lite/README.md` | 5 KB | [[Project Ozone Lite]] |
 
 ## Programacion Jumi(PYTHON)
 | Archivo | Tamaño | Nota |

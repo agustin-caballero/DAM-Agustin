@@ -1,0 +1,203 @@
+{
+  "main": {
+    "id": "54678b2cb2fcb3ad",
+    "type": "split",
+    "children": [
+      {
+        "id": "8861cecfef6d9b71",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4433d964457d3eac",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Minecraft - Project Ozone Lite/02 - Fase 1 - Mekanism.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "02 - Fase 1 - Mekanism"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "f93e287c02453734",
+    "type": "split",
+    "children": [
+      {
+        "id": "18a7e95419a5f35a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "44fe903679a190d4",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "4076f48d20341c24",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "114d7bceed4a9d6c",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "33e487d791c6e598",
+    "type": "split",
+    "children": [
+      {
+        "id": "b68125e6ab5d837a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0980681bc70aa2a7",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Cerebro/01-Proyectos/Roblox-MiJuego/_Roblox-MiJuego (MOC).md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "424886a0efcfa75b",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Cerebro/01-Proyectos/Roblox-MiJuego/_Roblox-MiJuego (MOC).md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "87a6f10278a098d2",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "97eabdee46153eea",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "90ebcbac4ad8779d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Cerebro/01-Proyectos/Roblox-MiJuego/_Roblox-MiJuego (MOC).md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "4433d964457d3eac",
+  "lastOpenFiles": [
+    "Minecraft - Project Ozone Lite/01 - Fase 0 - Empezar hoy.md",
+    "Cerebro/01-Proyectos/Roblox-MiJuego/_Roblox-MiJuego (MOC).md",
+    "Cerebro/02-Areas/DAM/Bases de Datos/Normalización 1NF a 3NF.md",
+    "Bases de Datos/Unit 2.75 Normalization.pptx",
+    "Bases de Datos/Unconfirmed 602999.crdownload",
+    "Cerebro/02-Areas/DAM/Bases de Datos/Ejercicios dependencias funcionales.md",
+    "Cerebro/02-Areas/DAM/Bases de Datos/Dependencias funcionales.md",
+    "Cerebro/🧠 Inicio.md",
+    "Cerebro/00-Inbox/Ideas rápidas.md"
+  ]
+}

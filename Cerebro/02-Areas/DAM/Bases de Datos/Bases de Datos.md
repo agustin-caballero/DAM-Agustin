@@ -15,7 +15,12 @@ Parte de [[_DAM (MOC)]].
 4. [[Restricciones e integridad referencial]]: PK, UNIQUE, NOT NULL, FK, CASCADE, triggers.
 5. [[Del ERD al modelo relacional]]: qué hacer con cada tipo de relación (tabla resumen).
 
+## Dependencias funcionales
+- [[Dependencias funcionales]]: completas, parciales y transitivas, con la receta para resolver ejercicios.
+- [[Normalización 1NF a 3NF]]: resumen de `Bases de Datos/Unit 2.75 Normalization.pptx`.
+
 ## Práctica
+- [[Ejercicios dependencias funcionales]]: ejercicio 1 (Student Enrolment) resuelto.
 - [[Ejercicios ERD a relacional]]: Activity 2.5.1 resuelta y los 60 enunciados del vídeo.
 - [[Práctica ER Hotel]]: diagrama en draw.io (`Bases de Datos/er_hotel.drawio`).
 

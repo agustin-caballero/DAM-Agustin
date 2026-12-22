@@ -33,5 +33,7 @@ Todo el material está en el repo `DAM-Agustin`, una carpeta por asignatura. Lis
 - [[Git]]
 
 ## Registro
+- **2026-12-02** — Claude resumió `Unit 2.75 Normalization.pptx` en [[Normalización 1NF a 3NF]]. Agus está aprendiendo el tema desde cero: en los ejercicios prefiere que se le guíe sin darle las respuestas. Pendiente: BCNF, 4NF y 5NF.
+- **2026-12-02** — Claude añadió [[Dependencias funcionales]] y [[Ejercicios dependencias funcionales]] (ejercicio 1 resuelto). Pendiente: los demás ejercicios de la hoja y guardar el enunciado original en `Bases de Datos/`.
 - **2026-12-02** — Claude volcó al cerebro todo el material del repo: una nota por asignatura y notas de cada tema. Pendiente: Java y Digitalización están vacías; fecha del examen de SI.
 - **2026-12-02** — Agus borró las versiones antiguas de los vídeos, los índices `.txt`, el kit de vídeo pizarra y `T1_1.md`. Se queda solo el último vídeo de cada asignatura; los capítulos están en [[Vídeos de repaso]].
