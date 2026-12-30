@@ -42,7 +42,7 @@ Cada pieza se hace desde la anterior:
 
 | Paso | Receta |
 |---|---|
-| Manasteel (receta normal) → **Elementium** | pieza de Manasteel + Elementium Ingot alrededor (4 el casco, 7 el peto, 6 las grebas, 4 las botas) |
+| Manasteel (receta normal) → **Elementium** | pieza de Manasteel + Elementium Ingot alrededor (5 el casco, 8 el peto, 7 las grebas, 4 las botas) |
 | Elementium → **Terrasteel** | pieza de Elementium + Terrasteel Ingot alrededor |
 
 El Terrasteel también sirve de base para la armadura de Inferium. No hace falta, porque ya usas la de diamante.

@@ -1,8 +1,8 @@
-# Fase 8: Draconic Evolution (15 quests: 13 posibles)
+# Fase 8: Draconic Evolution (15 quests)
 Vuelve al [README](README.md) · Antes: [Fase 7](08%20-%20Fase%207%20-%20Energia%20(reactor%20y%20solares).md) · Siguiente: [Fase 9](11%20-%20Fase%209%20-%20ProjectE.md)
 
 Hace falta **draconium**, que sale de cribar end stone triturado con malla de diamante ([Fase 2](03%20-%20Fase%202%20-%20Recursos%20y%20Welcome%20To%20Lite.md)), y **llegar al End** (quest *To The End*).
-❌ *Wyvern Armor* y *Draconic Armor* no se pueden hacer: no hay receta del Wyvern.
+Las 15 se pueden hacer, incluidas *Wyvern Armor* y *Draconic Armor*: la receta del Wyvern está en la mesa de **fusión**.
 
 ## Orden
 1. [ ] **Draconic Tablet**: Information Tablet (JEI). Desbloquea toda la línea.
@@ -18,7 +18,7 @@ Hace falta **draconium**, que sale de cribar end stone triturado con malla de di
    - El dragón suelta el **Dragon Heart**, que hace falta para el Awakened Draconium.
 8. [ ] **Chaos Guardian**: mátalo y consigue 1 **Chaos Shard**. Da vida extra y 1 cofre legendario.
    - Es el jefe más difícil del modpack. Está en la isla del caos, lejos en el End.
-   - Ve con la mejor armadura que tengas: Supremium, Dark Matter o Red Matter.
+   - Ve con la mejor armadura que tengas: Wyvern, Draconic o Gem.
 9. [ ] **Draconic Grinder** (receta del modpack):
 
    | Hueco | Objeto |
@@ -44,6 +44,38 @@ Hace falta **draconium**, que sale de cribar end stone triturado con malla de di
 
     Da vida extra. Déjala para el final.
 11. [ ] **Draconic Solar Array** y **Chaotic Solar Array** (Solar Flux): ver la [Fase 7](08%20-%20Fase%207%20-%20Energia%20(reactor%20y%20solares).md).
+
+## Armadura Wyvern (receta del modpack, por fusión)
+Con inyectores de nivel **Wyvern** o superior. **Cada pieza** lleva, además de la pieza base, 3.000.000 RF y:
+
+| Material | Por pieza | Las 4 piezas |
+|---|---|---|
+| Bloque de draconium | 4 | 16 |
+| Wyvern Core | 1 | 4 |
+| Wyvern Energy Core | 1 | 4 |
+| Estrella del Nether | 2 | 8 |
+
+La **pieza base** va en el centro. Hay dos caminos:
+- **Emerald Carbon** (p455w0rd's Things), el más corto:
+  1. Pieza de Supremium + bloques de carbono (5 casco, 8 peto, 7 grebas, 4 botas) → **Carbon**
+  2. Pieza de Carbon + Emerald Carbon Rod (4 casco, 7 peto, 6 grebas, 4 botas) → **Emerald Carbon**
+  3. El peto necesita además la **mejora de vuelo** (`armorupgrade_flight`, el premio de *Dark Souls JetPlate*) → **Emerald Carbon JetPlate**. La fusión pide el JetPlate, no el peto normal.
+- **Gem Armor** (ProjectE, [Fase 9](11%20-%20Fase%209%20-%20ProjectE.md)): sirve la pieza equivalente.
+
+- [ ] ✅ **Wyvern Armor**
+
+## Armadura Draconic (receta del modpack, Extreme Crafting Table)
+Cada pieza lleva en el centro la pieza de **Wyvern**:
+
+| Pieza | Awakened Draconium | Crystal Matrix | Awakened Core | Draconic Energy Core |
+|---|---|---|---|---|
+| Casco | 15 | 18 | 2 | 1 |
+| Peto | 31 | 22 | 2 | 1 |
+| Grebas | 43 | 16 | 2 | 2 |
+| Botas | 32 | 6 | 2 | 2 |
+| **Total** | **121** | **62** | **8** | **6** |
+
+- [ ] ✅ **Draconic Armor**. Es la base de la Infinity ([Fase 10](12%20-%20Fase%2010%20-%20Avaritia%20(final).md)).
 
 ## Para otras fases
 - **1 Draconic Core** para la Piedra Filosofal ([Fase 9](11%20-%20Fase%209%20-%20ProjectE.md)). Puede salirte en un cofre "Rare", así que quizá no necesites esperar a esta fase.

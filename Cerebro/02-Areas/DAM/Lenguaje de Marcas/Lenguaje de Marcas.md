@@ -8,6 +8,24 @@ Parte de [[_DAM (MOC)]]. Módulo M04 (Llenguatges de Marques).
 
 **Material en el repo:** `Lenguaje de Marcas/` (prácticas de HTML y CSS; enunciados en catalán).
 
+## 1.er examen (2026-12-02)
+Carpeta: `Lenguaje de Marcas/1ER EXAMEN ME VOY A MORIR/` con 8 PDFs: `UT1 Els llenguatges de marques.pdf`, `Markdown.pdf`, `UT2 HTML I.pdf`, `UT2 HTML II.pdf`, `UT2 HTML III.pdf`, `UT3 CSS.pdf`, `UT3 CSS II.pdf`, `UT3 CSS III.pdf`.
+
+**Resumen completo con diagramas:** `Lenguaje de Marcas/1ER EXAMEN ME VOY A MORIR/Resumen examen Lenguaje de Marcas.html` (también publicado en https://claude.ai/artifact/LDeRRyMyd6GAyyGmvWDUn8).
+
+| PDF | Temas |
+|---|---|
+| UT1 | Qué es una marca, agente de usuario, GML → SGML (metalenguaje, DTD) → HTML/XML, 5 características, clasificación (presentación, descriptivo, híbrido), W3C |
+| Markdown | Gruber y Swartz 2004; sintaxis (salto de línea = 2 espacios) |
+| HTML I | Versiones (IETF 2.0 → W3C 3.2 → HTML5 2014), anatomía de un elemento, `head`: title, base, meta name / http-equiv, Open Graph, link, script, style |
+| HTML II | Bloque vs línea, texto, listas (ul/ol/dl), 3 tipos de enlace, div/span, img y map, tablas, iframe, object |
+| HTML III | Formularios (form, input y atributos, button, select, textarea, label for=id, fieldset), video/audio/source/canvas, etiquetas semánticas |
+| CSS | Regla CSS, reglas @, 3 ubicaciones y prioridad, id/class, selectores, combinadores, atributos, pseudoclases y pseudoelementos |
+| CSS II | display, modelo de cajas, overflow, position (static, relative, absolute, fixed, sticky), float/clear/z-index, cascada y herencia |
+| CSS III | Responsive: media queries, breakpoints, viewport, Flexbox, box-sizing, em/rem/vw/vh, imágenes adaptables (max-width, srcset) |
+
+Erratas de los PDFs: `font-color` no existe (es `color`); `:required` selecciona los que **sí** tienen required.
+
 ## Prácticas
 | Carpeta | Práctica | Qué se trabaja |
 |---|---|---|

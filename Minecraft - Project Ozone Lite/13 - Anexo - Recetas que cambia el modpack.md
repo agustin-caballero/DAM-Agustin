@@ -1,7 +1,7 @@
 # Anexo: recetas que cambia el modpack
 Vuelve al [README](README.md)
 
-Sacadas de `scripts/*.zs` del servidor. Las cuadrículas van por filas (arriba / medio / abajo) y `_` es un hueco vacío. Todo lo que no esté aquí es la receta normal: mírala en JEI.
+Sacadas de `scripts/*.zs` y de `config/brandon3055/CustomFusionRecipes.json` del servidor. Las cuadrículas van por filas (arriba / medio / abajo) y `_` es un hueco vacío. Todo lo que no esté aquí es la receta normal: mírala en JEI.
 
 ## Armaduras: cada una se hace desde la anterior
 El patrón es siempre el mismo: **la pieza anterior rodeada del material nuevo** (casco 5, peto 8, grebas 7, botas 4).
@@ -12,8 +12,8 @@ El patrón es siempre el mismo: **la pieza anterior rodeada del material nuevo**
 | Mekanism | Bronce → Lapislázuli → Refined Glowstone → Osmio → Acero → Obsidiana Refinada |
 | Botania | Manasteel → Elementium → Terrasteel |
 | Mystical | Diamante, Obsidiana Refinada o Terrasteel → Inferium → Prudentium → Intermedium → Superium → Supremium (con núcleos: ver [Fase 3](04%20-%20Fase%203%20-%20Mystical%20Agriculture%20y%20Supremium.md)) |
-| Después de Supremium | **Dark Matter** (ProjectE) o **Carbon** (p455w0rd's Things, con bloques de carbono) |
-| Draconic e Infinity | Wyvern → Draconic → Infinity. ❌ El Wyvern no tiene receta |
+| Después de Supremium | **Dark Matter → Red Matter → Gem** (ProjectE) o **Carbon → Emerald Carbon** (p455w0rd's Things, con bloques de carbono y luego Emerald Carbon Rod) |
+| Draconic e Infinity | Emerald Carbon o Gem → **Wyvern** (por fusión) → Draconic → Infinity (Extreme Crafting Table) |
 
 ## Materiales
 | Objeto | Receta |
@@ -48,6 +48,14 @@ El patrón es siempre el mismo: **la pieza anterior rodeada del material nuevo**
 | Compressor (p455w0rd) | `DarkSteel EmeraldBit DarkSteel / EmeraldBit Framework EmeraldBit / DarkSteel EmeraldBit DarkSteel` |
 | Machine Framework (p455w0rd) | 4 Raw Carbon en las esquinas + 4 de vidrio endurecido en cruz |
 
+## Por fusión (Draconic Evolution)
+| Objeto | Centro | Alrededor | Energía | Inyectores |
+|---|---|---|---|---|
+| Armadura Wyvern (cada pieza) | pieza de Emerald Carbon (el peto, JetPlate) o de Gem | 4 bloques de draconium, 1 Wyvern Core, 1 Wyvern Energy Core y 2 estrellas del Nether | 3.000.000 RF | Wyvern |
+| Energy Condenser Mk1 | Alchemical Chest | 4 Dark Matter, 4 Red Matter, Obsidian Chest y Crystal Chest | 500.000 RF | Draconic |
+| Energy Condenser Mk2 | Energy Condenser Mk1 | 4 bloques de Dark Matter, 4 bloques de Red Matter, Personal Chest, Ender Chest y ME Chest | 1.000.000 RF | Draconic |
+| Tome of Knowledge | Transmutation Tablet | Chaotic Core e Infinity Ingot | 999.999.999 RF | Chaotic |
+
 ## Almacenamiento
 | Objeto | Receta |
 |---|---|
@@ -60,12 +68,8 @@ El patrón es siempre el mismo: **la pieza anterior rodeada del material nuevo**
 ## En la Extreme Crafting Table (9×9)
 La colocación exacta está en JEI. Los totales:
 - **Piedra Filosofal, Transmutation Table y Transmutation Tablet:** [Fase 9](11%20-%20Fase%209%20-%20ProjectE.md)
-- **Draconic Staff of Power:** [Fase 8](10%20-%20Fase%208%20-%20Draconic%20Evolution.md)
-- **Infinity Sword e Infinity Catalyst:** [Fase 10](12%20-%20Fase%2010%20-%20Avaritia%20(final).md)
+- **Draconic Staff of Power y armadura Draconic:** [Fase 8](10%20-%20Fase%208%20-%20Draconic%20Evolution.md)
+- **Infinity Sword, Infinity Catalyst y armadura Infinity:** [Fase 10](12%20-%20Fase%2010%20-%20Avaritia%20(final).md)
 
 ## Recetas quitadas sin sustituto
-Estas son las que afectan a quests:
-- ❌ **Armadura Wyvern**: bloquea *Wyvern Armor*, *Draconic Armor* y *One Armor Man*.
-- ❌ **Energy Condenser Mk1 y Mk2**: bloquean sus dos quests.
-
-Tampoco se pueden fabricar, aunque no las pide ninguna quest: los colectores y relés de ProjectE, el Watch of Flowing Time, la Gem of Eternal Density, el Repair Talisman (puede salir en un cofre "Legendary"), el Rainbow Generator y el Bag of Holding de Extra Utilities 2, el Alkahestry Tome y los Chance Cubes normales.
+**Ninguna afecta a una quest.** No se pueden fabricar: el Mining Multitool (te lo dio la quest del Wither, no lo gastes del todo), los colectores y relés de ProjectE, el Watch of Flowing Time, la Gem of Eternal Density, el Repair Talisman (puede salir en un cofre "Legendary"), el Rainbow Generator y el Bag of Holding de Extra Utilities 2, el Alkahestry Tome y los Chance Cubes normales.

@@ -17,7 +17,7 @@ En este modpack el **polvo de Sky Stone cuenta como silicio** (`itemSilicon`).
 ## Paso 1: las prensas (lo que bloquea toda la línea)
 - [ ] **Pressing**: las 4 prensas (Silicon, Calculation, Engineering y Logic).
   - Solo salen en los **meteoritos**, y según la config solo caen en el **overworld (vacío) y en la dimensión de minería (DIM 6)**.
-  - Abre el portal con el **Mining Multitool** ([Fase 2](03%20-%20Fase%202%20-%20Recursos%20y%20Welcome%20To%20Lite.md)) y busca meteoritos con la **Sky Compass** que tienes guardada. Las prensas están en un Sky Stone Chest en el centro del meteorito.
+  - Abre el portal con **6 Portal Frame** y el **Mining Multitool** (cómo se hace, en la [Fase 2](03%20-%20Fase%202%20-%20Recursos%20y%20Welcome%20To%20Lite.md), apartado 2.3) y busca meteoritos con la **Sky Compass** que tienes guardada. Las prensas están en un Sky Stone Chest en el centro del meteorito.
 
 ## Paso 2: procesadores y red
 1. [ ] **Inscriber** → da vida extra

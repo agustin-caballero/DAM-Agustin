@@ -54,7 +54,8 @@ Recuento real de bloques en **los chunks que ya habéis explorado** (copia del m
 Es vacío: solo hay 44 menas de oro.
 
 ## Dimensión de minería (DIM 6)
-Aún no la habéis visitado. Se abre con el **Mining Multitool** que tienes en el inventario.
+Aún no la habéis visitado. Se abre con 6 **Portal Frame** y el **Mining Multitool** que tienes en el inventario ([Fase 2](03%20-%20Fase%202%20-%20Recursos%20y%20Welcome%20To%20Lite.md), apartado 2.3).
+- Tiene terreno normal, así que también es tu fuente de **tierra**: en la base solo te quedan 34.
 - Es la **única con meteoritos de AE2**, donde están las prensas.
 - Según su config: 80 bloques de altura, siempre de día, con mobs y "sticky ore".
 

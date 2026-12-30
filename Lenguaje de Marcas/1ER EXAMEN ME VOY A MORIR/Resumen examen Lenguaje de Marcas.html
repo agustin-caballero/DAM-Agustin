@@ -1,0 +1,826 @@
+<title>Chuleta de Lenguaje de Marcas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Una sola columna, fondo blanco siempre. Texto negro grande, código en gris claro, diagramas en línea negra. */
+:root{
+  --bg:#ffffff; --fg:#111111; --soft:#444444; --line:#d6d6d6; --tint:#f2f2f2; --mark:#fff3b0;
+  --f-body:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --f-mono:Consolas, "Cascadia Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font:18px/1.7 var(--f-body);
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:0 5rem}
+main{max-width:780px;margin:0 auto}
+header{padding-block:2.5rem 1rem}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .3rem}
+.sub{color:var(--soft);margin:0}
+nav.toc{margin:1.5rem 0 0;padding:1rem 0;border-top:2px solid var(--fg);border-bottom:1px solid var(--line);font-size:1rem}
+nav.toc ol{margin:0;padding-left:1.4rem;columns:2;column-gap:2rem}
+@media (max-width:600px){nav.toc ol{columns:1}}
+nav.toc a{color:var(--fg)}
+section{padding-top:3rem}
+h2{font-size:1.6rem;line-height:1.25;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--fg)}
+h3{font-size:1.2rem;margin:2.2rem 0 .5rem}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem;margin:.6rem 0}
+li{margin:.35rem 0}
+b,strong{font-weight:700}
+.def{background:var(--tint);padding:.9rem 1.1rem;margin:1rem 0}
+.def b:first-child{display:block}
+code{font:.9em var(--f-mono);background:var(--tint);padding:.05em .3em;border-radius:2px}
+pre{font:.92rem/1.6 var(--f-mono);background:var(--tint);padding:1rem 1.1rem;overflow-x:auto;margin:.9rem 0;border-left:3px solid var(--fg)}
+pre code{background:none;padding:0}
+.note{color:var(--soft);font-size:.95rem}
+mark{background:var(--mark);color:var(--fg);padding:0 .15em}
+.tbl{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border:1px solid var(--line)}
+th{background:var(--tint);font-weight:700}
+td code{white-space:nowrap}
+figure{margin:1.4rem 0}
+figure .scroll{overflow-x:auto;border:1px solid var(--line);padding:1rem;background:var(--bg)}
+figure svg{display:block;max-width:100%;height:auto;margin:0 auto;color:var(--fg);font-family:var(--f-body)}
+figcaption{color:var(--soft);font-size:.95rem;margin-top:.5rem}
+svg .t{fill:var(--fg)} svg .s{fill:var(--soft)} svg .bg{fill:var(--bg)} svg .tint{fill:var(--tint)} svg .mk{fill:var(--mark)}
+svg .mono{font-family:var(--f-mono)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.two>div{min-width:0}
+a{color:var(--fg)}
+</style>
+
+<main>
+<header>
+  <h1>Lenguaje de Marcas</h1>
+  <p class="sub">Resumen para el primer examen. Todo lo de los 8 PDFs, explicado con palabras normales.</p>
+  <nav class="toc" aria-label="Índice"><ol>
+    <li><a href="#ut1">Qué es un lenguaje de marcas</a></li>
+    <li><a href="#md">Markdown</a></li>
+    <li><a href="#html">HTML: lo básico</a></li>
+    <li><a href="#head">HTML: la cabecera</a></li>
+    <li><a href="#body">HTML: el contenido</a></li>
+    <li><a href="#forms">HTML: formularios</a></li>
+    <li><a href="#sem">HTML: vídeo y estructura</a></li>
+    <li><a href="#css">CSS: lo básico</a></li>
+    <li><a href="#sel">CSS: selectores</a></li>
+    <li><a href="#box">CSS: cajas y posición</a></li>
+    <li><a href="#casc">CSS: quién gana</a></li>
+    <li><a href="#resp">Web adaptable al móvil</a></li>
+    <li><a href="#clave">Lo que no puedes olvidar</a></li>
+  </ol></nav>
+</header>
+
+<!-- ================= UT1 ================= -->
+<section id="ut1">
+<h2>1. Qué es un lenguaje de marcas (UT1)</h2>
+
+<div class="def"><b>Marca (o etiqueta)</b>Una palabra entre <code>&lt; &gt;</code> que se pone en un texto para decir qué es cada parte o cómo se tiene que ver. Casi siempre van por parejas: una abre y otra cierra.</div>
+<pre><code>&lt;h1&gt;Esto es un título&lt;/h1&gt;</code></pre>
+
+<p><b>No es un lenguaje de programación.</b> Con HTML no puedes hacer cálculos, ni bucles, ni variables. Solo dices "esto es un título", "esto es una lista". Por eso no se dice "programar en HTML". Para dar funciones a una web se mezcla con JavaScript o PHP, que sí programan.</p>
+
+<p><b>Agente de usuario.</b> Es el programa que lee las marcas y las muestra. Se usa esta palabra en vez de "navegador" porque no siempre es un navegador: puede ser un móvil, una impresora, un lector de voz para personas ciegas o el robot de Google. Cada uno muestra lo mismo a su manera. Una negrita en pantalla es letra gruesa; en un lector de voz es hablar más fuerte.</p>
+
+<p><b>Por qué existe CSS.</b> Para separar el contenido (HTML) de cómo se ve (CSS).</p>
+
+<h3>De dónde viene todo</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 760 300" role="img" aria-label="GML de IBM se convierte en SGML en 1986. De SGML sale HTML. Simplificando SGML se crea XML, y de XML salen XHTML, RSS, SVG, MathML y WML.">
+  <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g font-size="15">
+  <rect x="20" y="118" width="120" height="60" class="bg" stroke="currentColor" stroke-width="1.5"/>
+  <text x="80" y="144" text-anchor="middle" font-weight="700" class="t">GML</text>
+  <text x="80" y="164" text-anchor="middle" font-size="12" class="s">IBM, años 60</text>
+  <line x1="140" y1="148" x2="198" y2="148" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="169" y="136" text-anchor="middle" font-size="12" class="s">1986</text>
+  <rect x="200" y="110" width="150" height="76" class="tint" stroke="currentColor" stroke-width="2"/>
+  <text x="275" y="140" text-anchor="middle" font-weight="700" class="t">SGML</text>
+  <text x="275" y="160" text-anchor="middle" font-size="12" class="t">metalenguaje</text>
+  <line x1="350" y1="130" x2="430" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="350" y1="166" x2="430" y2="224" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="400" y="182" font-size="12" class="s">simplificado</text>
+  <rect x="432" y="44" width="120" height="52" class="bg" stroke="currentColor" stroke-width="1.5"/>
+  <text x="492" y="67" text-anchor="middle" font-weight="700" class="t">HTML</text>
+  <text x="492" y="85" text-anchor="middle" font-size="12" class="s">lenguaje</text>
+  <rect x="432" y="198" width="120" height="60" class="tint" stroke="currentColor" stroke-width="2"/>
+  <text x="492" y="223" text-anchor="middle" font-weight="700" class="t">XML</text>
+  <text x="492" y="242" text-anchor="middle" font-size="12" class="t">metalenguaje</text>
+  <line x1="552" y1="228" x2="608" y2="228" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+  <rect x="610" y="150" width="130" height="140" class="bg" stroke="currentColor" stroke-width="1.5"/>
+  <g class="mono t" font-size="14"><text x="628" y="176">XHTML</text><text x="628" y="200">RSS</text><text x="628" y="224">SVG</text><text x="628" y="248">MathML</text><text x="628" y="272">WML</text></g>
+  </g>
+</svg>
+</div>
+<figcaption>Los recuadros grises son metalenguajes.</figcaption>
+</figure>
+
+<div class="def"><b>Metalenguaje</b>Un conjunto de reglas para <mark>crear otros lenguajes</mark>. No sirve para escribir una web directamente: sirve para inventar lenguajes. SGML y XML son metalenguajes. HTML es un lenguaje hecho con SGML.</div>
+
+<ul>
+  <li><b>GML</b> (IBM, años 60): se creó porque cada programa usaba sus propias marcas y los documentos no se podían pasar de uno a otro.</li>
+  <li><b>SGML</b> (1986, norma ISO 8879): bueno porque los datos se reutilizan y se llevan a cualquier sitio. Malo porque es <b>muy complicado</b>.</li>
+  <li>Un documento SGML tiene dos partes: el <b>prólogo</b>, con la <b>DTD</b> (las reglas del lenguaje), y la <b>instancia</b> (los datos).</li>
+  <li><b>XML</b>: un SGML más sencillo. Puedes inventar tus etiquetas, se puede comprobar si está bien escrito (con una DTD o un Schema) y sirve para pasar datos entre programas.</li>
+  <li><b>HTML</b>: lo creó <b>Tim Berners-Lee</b> a principios de los 90. Su gran invento: los <b>enlaces</b> entre páginas.</li>
+  <li><b>W3C</b>: la organización (sin ánimo de lucro) que hace las normas de la web. Tiene un validador que comprueba si tu HTML está bien.</li>
+</ul>
+
+<h3>Sus 5 características</h3>
+<div class="tbl"><table>
+<tr><th>Característica</th><th>En palabras normales</th></tr>
+<tr><td>Texto plano</td><td>Solo es texto. Se abre con el Bloc de notas en cualquier ordenador.</td></tr>
+<tr><td>Compacidad</td><td>Las marcas van mezcladas con el texto.</td></tr>
+<tr><td>Independencia del dispositivo</td><td>El mismo archivo vale para móvil, ordenador o impresora.</td></tr>
+<tr><td>Especialización</td><td>Hay lenguajes de marcas para todo: fórmulas, dibujos, música…</td></tr>
+<tr><td>Flexibilidad</td><td>Se pueden mezclar con otros lenguajes (HTML con JavaScript).</td></tr>
+</table></div>
+
+<h3>Los 3 tipos</h3>
+<div class="tbl"><table>
+<tr><th>Tipo</th><th>Qué dicen sus marcas</th><th>Ejemplos</th></tr>
+<tr><td><b>De presentación</b></td><td>Cómo se ve: negrita, tamaño, centrado.</td><td>RTF, TeX</td></tr>
+<tr><td><b>Descriptivo</b></td><td>Qué es cada parte, sin decir cómo se ve.</td><td>XML</td></tr>
+<tr><td><b>Híbrido</b></td><td>Las dos cosas.</td><td><b>HTML</b>, XHTML</td></tr>
+</table></div>
+<p class="note">Otros que pueden salir: SVG (dibujos), MathML (fórmulas), RSS (noticias), VoiceXML (voz), MusicXML (partituras).</p>
+</section>
+
+<!-- ================= MARKDOWN ================= -->
+<section id="md">
+<h2>2. Markdown</h2>
+<p>Una forma muy sencilla de escribir texto con formato sin usar etiquetas. Luego se convierte en HTML. La crearon <b>John Gruber y Aaron Swartz en 2004</b>. Se usa en GitHub, Reddit o Slack.</p>
+<div class="tbl"><table>
+<tr><th>Para hacer…</th><th>Escribes</th></tr>
+<tr><td>Un título</td><td><code># Título</code> (más # = título más pequeño, hasta 6)</td></tr>
+<tr><td>Un párrafo nuevo</td><td>Dejas una línea en blanco</td></tr>
+<tr><td>Bajar de línea sin cambiar de párrafo</td><td><mark>Dos espacios</mark> al final y Enter</td></tr>
+<tr><td>Cursiva / negrita / las dos</td><td><code>*hola*</code> · <code>**hola**</code> · <code>***hola***</code></td></tr>
+<tr><td>Lista</td><td><code>- cosa</code> (o <code>*</code> o <code>+</code>). Numerada: <code>1. cosa</code></td></tr>
+<tr><td>Lista dentro de otra</td><td>4 espacios delante</td></tr>
+<tr><td>Cita</td><td><code>&gt; texto</code></td></tr>
+<tr><td>Enlace</td><td><code>[texto](https://web.com)</code></td></tr>
+<tr><td>Imagen</td><td><code>![descripción](foto.jpg)</code> (como un enlace con <code>!</code> delante)</td></tr>
+<tr><td>Código</td><td>Entre dos líneas de <code>~~~</code>, o 4 espacios delante</td></tr>
+<tr><td>Línea separadora</td><td><code>---</code></td></tr>
+<tr><td>Escribir un * de verdad</td><td><code>\*</code></td></tr>
+</table></div>
+</section>
+
+<!-- ================= HTML BASICO ================= -->
+<section id="html">
+<h2>3. HTML: lo básico (HTML I)</h2>
+<p><b>HTML</b> = HyperText Markup Language. Es el lenguaje con el que se escriben las páginas web.</p>
+
+<h3>Versiones (solo lo que se pregunta)</h3>
+<ul>
+  <li><b>1991</b>: primera versión.</li>
+  <li><b>1995</b>: HTML 2.0, el primer estándar oficial. Lo publica el <b>IETF</b>.</li>
+  <li><b>1997</b>: HTML 3.2. Desde aquí lo publica el <b>W3C</b>.</li>
+  <li><b>1999</b>: HTML 4.01.</li>
+  <li><b>2000</b>: XHTML, que es HTML con las reglas estrictas de XML.</li>
+  <li><b>2014</b>: <b>HTML5</b>, la versión actual.</li>
+</ul>
+
+<h3>Cómo se escribe una etiqueta</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 720 160" role="img" aria-label="Etiqueta a con href igual a pagina.html y contenido Ir. Partes: etiqueta de apertura, atributo, valor, contenido y etiqueta de cierre.">
+  <text x="360" y="70" text-anchor="middle" font-size="26" class="mono t">&lt;a href="pagina.html"&gt;Ir&lt;/a&gt;</text>
+  <g stroke="currentColor" fill="none" stroke-width="1.5">
+    <path d="M168 84 v14 h28 v-14"/>
+    <path d="M206 84 v14 h56 v-14"/>
+    <path d="M280 84 v14 h150 v-14"/>
+    <path d="M462 84 v14 h28 v-14"/>
+    <path d="M500 84 v14 h58 v-14"/>
+  </g>
+  <g font-size="14" text-anchor="middle" class="t">
+    <text x="182" y="122">abre</text>
+    <text x="234" y="122">atributo</text>
+    <text x="355" y="122">valor (entre comillas)</text>
+    <text x="476" y="122">contenido</text>
+    <text x="529" y="146">cierra</text>
+  </g>
+</svg>
+</div>
+<figcaption>Los atributos (información extra) van siempre en la etiqueta que abre.</figcaption>
+</figure>
+<p><b>Etiquetas vacías</b>: no tienen contenido ni cierre. Ejemplos: <code>&lt;br&gt;</code> (salto de línea), <code>&lt;hr&gt;</code> (línea), <code>&lt;img&gt;</code> (imagen), <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>.</p>
+
+<h3>El esqueleto de toda página</h3>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    (información de la página: no se ve)
+  &lt;/head&gt;
+  &lt;body&gt;
+    (lo que se ve)
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul>
+  <li><code>lang="es"</code>: idioma. <code>dir="rtl"</code>: leer de derecha a izquierda (árabe); lo normal es <code>ltr</code>.</li>
+  <li>Comentario (no se ve): <code>&lt;!-- esto es un comentario --&gt;</code></li>
+</ul>
+
+<h3>4 atributos que valen para todo</h3>
+<div class="tbl"><table>
+<tr><th>Atributo</th><th>Para qué</th></tr>
+<tr><td><code>id</code></td><td>Un nombre <b>único</b>. No puede haber dos iguales en la página.</td></tr>
+<tr><td><code>class</code></td><td>Un nombre de grupo. Muchos elementos pueden tener la misma clase.</td></tr>
+<tr><td><code>title</code></td><td>Texto que sale al dejar el ratón encima.</td></tr>
+<tr><td><code>style</code></td><td>Poner CSS directamente en esa etiqueta.</td></tr>
+</table></div>
+</section>
+
+<!-- ================= HEAD ================= -->
+<section id="head">
+<h2>4. HTML: la cabecera <code>&lt;head&gt;</code> (HTML I)</h2>
+<p>Lo que va dentro de <code>&lt;head&gt;</code> no se ve en la página. Es información para el navegador y para Google.</p>
+<div class="tbl"><table>
+<tr><th>Etiqueta</th><th>Para qué sirve</th></tr>
+<tr><td><code>&lt;title&gt;</code></td><td>El nombre que sale en la pestaña. Solo uno.</td></tr>
+<tr><td><code>&lt;meta&gt;</code></td><td>Datos de la página: autor, descripción, idioma…</td></tr>
+<tr><td><code>&lt;link&gt;</code></td><td>Conectar otro archivo. Lo típico: la hoja CSS o el icono de la pestaña.</td></tr>
+<tr><td><code>&lt;style&gt;</code></td><td>Escribir CSS dentro de la página.</td></tr>
+<tr><td><code>&lt;script&gt;</code></td><td>Poner JavaScript.</td></tr>
+<tr><td><code>&lt;base&gt;</code></td><td>La dirección base para las rutas de la página. Solo uno.</td></tr>
+</table></div>
+
+<h3>Los dos tipos de meta</h3>
+<div class="two">
+<div class="def"><b>meta name → para Google</b>Información para los buscadores. No cambia nada en pantalla.<pre><code>&lt;meta name="description"
+      content="Web de mi tienda"&gt;</code></pre></div>
+<div class="def"><b>meta http-equiv → para el navegador</b>Órdenes al navegador, como recargar la página.<pre><code>&lt;meta http-equiv="refresh"
+      content="5"&gt;</code></pre></div>
+</div>
+<ul>
+  <li><b>Open Graph</b>: metas para que la página salga bonita al compartirla en redes sociales: <code>&lt;meta property="og:title" content="..."&gt;</code>. Las básicas: og:title, og:type, og:image, og:url.</li>
+  <li><b>Caracteres especiales</b>: <code>&amp;aacute;</code> = á, <code>&amp;ntilde;</code> = ñ, <code>&amp;lt;</code> = &lt;, <code>&amp;gt;</code> = &gt;, <code>&amp;nbsp;</code> = un espacio de más.</li>
+  <li><b>Caché</b>: el navegador guarda páginas ya visitadas para no volver a descargarlas; así va más rápido.</li>
+</ul>
+<pre><code>&lt;link rel="stylesheet" href="estilos.css"&gt;      &lt;!-- conectar el CSS --&gt;
+&lt;link rel="shortcut icon" href="logo.ico"&gt;      &lt;!-- icono de la pestaña --&gt;
+&lt;script src="hora.js"&gt;&lt;/script&gt;                 &lt;!-- JavaScript externo --&gt;</code></pre>
+</section>
+
+<!-- ================= BODY ================= -->
+<section id="body">
+<h2>5. HTML: el contenido <code>&lt;body&gt;</code> (HTML II)</h2>
+
+<h3>Bloque y línea: la idea más importante</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 700 220" role="img" aria-label="A la izquierda, elementos de bloque: cada uno ocupa una fila entera. A la derecha, elementos de línea: van seguidos dentro de la misma línea de texto.">
+  <g font-size="14" class="t">
+  <text x="20" y="24" font-weight="700">Bloque: cada uno en su fila</text>
+  <rect x="20" y="40" width="300" height="40" class="tint" stroke="currentColor"/><text x="34" y="65" class="mono">&lt;h1&gt;</text>
+  <rect x="20" y="88" width="300" height="40" class="tint" stroke="currentColor"/><text x="34" y="113" class="mono">&lt;p&gt;</text>
+  <rect x="20" y="136" width="300" height="40" class="tint" stroke="currentColor"/><text x="34" y="161" class="mono">&lt;div&gt;</text>
+  <text x="380" y="24" font-weight="700">Línea: seguidos, uno tras otro</text>
+  <rect x="380" y="40" width="300" height="136" class="bg" stroke="currentColor"/>
+  <text x="394" y="70">Texto normal</text>
+  <rect x="490" y="52" width="58" height="26" class="tint" stroke="currentColor"/><text x="498" y="70" class="mono">&lt;b&gt;</text>
+  <text x="556" y="70">y un</text>
+  <rect x="594" y="52" width="70" height="26" class="tint" stroke="currentColor"/><text x="602" y="70" class="mono">&lt;a&gt;</text>
+  <text x="394" y="104">que siguen en la</text>
+  <rect x="510" y="86" width="84" height="26" class="tint" stroke="currentColor"/><text x="518" y="104" class="mono">&lt;span&gt;</text>
+  <text x="602" y="104">misma</text>
+  <text x="394" y="138">línea.</text>
+  </g>
+</svg>
+</div>
+<figcaption>Un elemento de bloque siempre empieza en una línea nueva y ocupa todo el ancho. Uno de línea no.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>De bloque</th><th>De línea</th></tr>
+<tr><td><code>h1</code>…<code>h6</code>, <code>p</code>, <code>div</code>, <code>ul</code>, <code>ol</code>, <code>table</code>, <code>form</code>, <code>pre</code>, <code>hr</code></td><td><code>a</code>, <code>span</code>, <code>img</code>, <code>b</code>, <code>i</code>, <code>u</code>, <code>s</code>, <code>small</code>, <code>br</code></td></tr>
+</table></div>
+
+<h3>Texto</h3>
+<div class="tbl"><table>
+<tr><th>Etiqueta</th><th>Qué hace</th></tr>
+<tr><td><code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code></td><td>Títulos, del más grande al más pequeño.</td></tr>
+<tr><td><code>&lt;p&gt;</code></td><td>Párrafo.</td></tr>
+<tr><td><code>&lt;br&gt;</code></td><td>Salto de línea. (Pulsar Enter en el código no hace nada.)</td></tr>
+<tr><td><code>&lt;hr&gt;</code></td><td>Línea horizontal.</td></tr>
+<tr><td><code>&lt;b&gt;</code> <code>&lt;i&gt;</code> <code>&lt;u&gt;</code> <code>&lt;s&gt;</code> <code>&lt;small&gt;</code></td><td>Negrita, cursiva, subrayado, tachado, pequeño.</td></tr>
+<tr><td><code>&lt;pre&gt;</code></td><td>Muestra el texto tal cual, con sus espacios y saltos.</td></tr>
+</table></div>
+
+<h3>Listas</h3>
+<div class="two">
+<div><pre><code>&lt;ul&gt;            sin números
+  &lt;li&gt;Pan&lt;/li&gt;
+  &lt;li&gt;Leche&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;            con números
+  &lt;li&gt;Primero&lt;/li&gt;
+&lt;/ol&gt;</code></pre></div>
+<div><pre><code>&lt;dl&gt;            de definiciones
+  &lt;dt&gt;HTML&lt;/dt&gt;        palabra
+  &lt;dd&gt;Lenguaje de
+      marcas&lt;/dd&gt;     significado
+&lt;/dl&gt;</code></pre></div>
+</div>
+<p>Se pueden meter listas dentro de listas.</p>
+
+<h3>Enlaces <code>&lt;a&gt;</code></h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 720 200" role="img" aria-label="Tres tipos de enlace. Uno: a otra parte de la misma página con almohadilla. Dos: a otra página de la misma web. Tres: a otra web con la dirección completa.">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g font-size="14" class="t">
+  <text x="20" y="30" font-weight="700">1. Misma página</text>
+  <text x="20" y="54" class="mono">&lt;a href="#contacto"&gt;</text>
+  <line x1="215" y1="49" x2="300" y2="49" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+  <text x="310" y="54" class="mono">&lt;h2 id="contacto"&gt;</text>
+  <text x="20" y="100" font-weight="700">2. Otra página de mi web</text>
+  <text x="20" y="124" class="mono">&lt;a href="fotos.html"&gt;</text>
+  <line x1="215" y1="119" x2="300" y2="119" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+  <text x="310" y="124">fotos.html (y con #algo, a una parte)</text>
+  <text x="20" y="170" font-weight="700">3. Otra web</text>
+  <text x="20" y="194" class="mono">&lt;a href="https://google.com"&gt;</text>
+  <line x1="290" y1="189" x2="360" y2="189" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+  <text x="370" y="194">dirección completa</text>
+  </g>
+</svg>
+</div>
+<figcaption>La <b>#</b> significa "un sitio dentro de una página". El destino se marca con <code>id="contacto"</code> (o con el antiguo <code>&lt;a name="contacto"&gt;</code>).</figcaption>
+</figure>
+<p><code>target="_blank"</code> abre el enlace en una pestaña nueva. Un enlace no puede tener otro enlace dentro.</p>
+
+<h3>Agrupar: div y span</h3>
+<ul>
+  <li><code>&lt;div&gt;</code>: una caja de <b>bloque</b> para agrupar cosas (y darles estilo).</li>
+  <li><code>&lt;span&gt;</code>: lo mismo pero para un trozo de texto <b>dentro de una línea</b>.</li>
+</ul>
+
+<h3>Imágenes</h3>
+<pre><code>&lt;img src="perro.jpg" alt="Un perro corriendo" width="300"&gt;</code></pre>
+<ul>
+  <li><code>src</code>: dónde está la imagen. <code>alt</code>: texto que sale si la imagen no carga (y el que leen los lectores de voz).</li>
+  <li><b>Mapa de imagen</b>: zonas de una foto que son enlaces. Se hace con <code>&lt;map&gt;</code> y <code>&lt;area shape="rect|circle|poly"&gt;</code>.</li>
+</ul>
+
+<h3>Tablas</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 640 210" role="img" aria-label="Tabla de ejemplo: table contiene filas tr; la primera fila tiene celdas de cabecera th; las demás celdas td. Una celda con colspan 2 ocupa dos columnas y una con rowspan 2 ocupa dos filas.">
+  <g font-size="14" class="t">
+  <rect x="20" y="20" width="390" height="40" class="tint" stroke="currentColor"/>
+  <line x1="150" y1="20" x2="150" y2="60" stroke="currentColor"/><line x1="280" y1="20" x2="280" y2="60" stroke="currentColor"/>
+  <text x="85" y="45" text-anchor="middle" font-weight="700" class="mono">th</text><text x="215" y="45" text-anchor="middle" font-weight="700" class="mono">th</text><text x="345" y="45" text-anchor="middle" font-weight="700" class="mono">th</text>
+  <rect x="20" y="60" width="390" height="40" class="bg" stroke="currentColor"/>
+  <line x1="150" y1="60" x2="150" y2="180" stroke="currentColor"/>
+  <text x="85" y="125" text-anchor="middle" class="mono">td</text><text x="85" y="145" text-anchor="middle" font-size="12">rowspan="2"</text>
+  <text x="280" y="85" text-anchor="middle" class="mono">td colspan="2"</text>
+  <rect x="150" y="100" width="130" height="80" class="bg" stroke="currentColor"/>
+  <rect x="280" y="100" width="130" height="80" class="bg" stroke="currentColor"/>
+  <line x1="150" y1="140" x2="410" y2="140" stroke="currentColor"/>
+  <rect x="20" y="60" width="130" height="120" fill="none" stroke="currentColor"/>
+  <text x="215" y="125" text-anchor="middle" class="mono">td</text><text x="345" y="125" text-anchor="middle" class="mono">td</text>
+  <text x="215" y="165" text-anchor="middle" class="mono">td</text><text x="345" y="165" text-anchor="middle" class="mono">td</text>
+  <g font-size="13"><text x="430" y="45">← cabecera (th)</text><text x="430" y="85">← fila (tr)</text><text x="430" y="125">td = celda normal</text></g>
+  </g>
+</svg>
+</div>
+<figcaption><code>colspan</code> une columnas (a lo ancho). <code>rowspan</code> une filas (a lo alto).</figcaption>
+</figure>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Notas&lt;/caption&gt;            &lt;!-- título de la tabla --&gt;
+  &lt;tr&gt; &lt;th&gt;Nombre&lt;/th&gt; &lt;th&gt;Nota&lt;/th&gt; &lt;/tr&gt;
+  &lt;tr&gt; &lt;td&gt;Ana&lt;/td&gt;    &lt;td&gt;8&lt;/td&gt;    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="note">También existen <code>thead</code>, <code>tbody</code> y <code>tfoot</code> para separar cabecera, cuerpo y pie.</p>
+
+<h3>Meter otra página dentro: iframe</h3>
+<p>Los antiguos marcos (<code>frameset</code>) ya no existen. Ahora se usa <code>&lt;iframe src="otra.html" title="..."&gt;&lt;/iframe&gt;</code>, que mete otra página dentro de la tuya. <code>&lt;object&gt;</code> mete otros archivos, pero para fotos, vídeos y páginas es mejor usar img, video e iframe.</p>
+</section>
+
+<!-- ================= FORMS ================= -->
+<section id="forms">
+<h2>6. HTML: formularios (HTML III)</h2>
+<p>Un formulario sirve para que el usuario <b>envíe datos</b> (registrarse, buscar…). HTML solo los recoge; luego otro programa (PHP, Java) hace algo con ellos.</p>
+<pre><code>&lt;form action="registro.php" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Tus datos&lt;/legend&gt;
+
+    &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+    &lt;input type="text" id="nombre" name="nombre" required&gt;
+
+    &lt;input type="radio" name="turno" value="m"&gt; Mañana
+    &lt;input type="radio" name="turno" value="t"&gt; Tarde
+
+    &lt;select name="ciclo"&gt;
+      &lt;option value="dam"&gt;DAM&lt;/option&gt;
+      &lt;option value="daw"&gt;DAW&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;textarea name="comentario" rows="4"&gt;&lt;/textarea&gt;
+  &lt;/fieldset&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<div class="tbl"><table>
+<tr><th>Pieza</th><th>Qué hace</th></tr>
+<tr><td><code>action</code></td><td>A dónde se envían los datos.</td></tr>
+<tr><td><code>method</code></td><td>Cómo se envían: <code>get</code> (se ven en la dirección) o <code>post</code> (no se ven).</td></tr>
+<tr><td><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code></td><td>Un recuadro que agrupa campos, con su título.</td></tr>
+<tr><td><code>&lt;label for="nombre"&gt;</code></td><td>El texto de un campo. Su <code>for</code> tiene que ser igual al <mark><code>id</code></mark> del campo.</td></tr>
+<tr><td><code>&lt;input&gt;</code></td><td>Un campo. Lo que es depende de <code>type</code>.</td></tr>
+<tr><td>Radio con el mismo <code>name</code></td><td>Solo se puede marcar uno del grupo.</td></tr>
+<tr><td><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code></td><td>Lista desplegable. <code>&lt;optgroup&gt;</code> agrupa opciones.</td></tr>
+<tr><td><code>&lt;textarea&gt;</code></td><td>Caja para escribir mucho texto.</td></tr>
+<tr><td><code>&lt;button&gt;</code></td><td>Botón: <code>submit</code> envía, <code>reset</code> borra, <code>button</code> no hace nada solo.</td></tr>
+</table></div>
+
+<h3>Tipos de input más usados</h3>
+<p><code>text</code> · <code>password</code> (puntitos) · <code>email</code> · <code>number</code> · <code>date</code> · <code>color</code> · <code>range</code> (barra deslizante) · <code>file</code> (subir archivo) · <code>checkbox</code> (casillas, varias) · <code>radio</code> (elegir una) · <code>hidden</code> (oculto) · <code>submit</code> · <code>reset</code></p>
+
+<h3>Atributos de input</h3>
+<div class="tbl"><table>
+<tr><th>Atributo</th><th>Qué hace</th></tr>
+<tr><td><code>required</code></td><td>Obligatorio rellenarlo.</td></tr>
+<tr><td><code>placeholder</code></td><td>Texto gris de ayuda dentro del campo.</td></tr>
+<tr><td><code>value</code></td><td>El valor que tiene o que se envía.</td></tr>
+<tr><td><code>checked</code> / <code>selected</code></td><td>Marcado de entrada (casilla, radio / opción de lista).</td></tr>
+<tr><td><code>disabled</code></td><td>Desactivado: no se puede tocar <b>y no se envía</b>.</td></tr>
+<tr><td><code>readonly</code></td><td>Solo lectura: se ve pero no se puede cambiar.</td></tr>
+<tr><td><code>min</code> / <code>max</code></td><td>Número mínimo y máximo.</td></tr>
+<tr><td><code>minlength</code> / <code>maxlength</code></td><td>Mínimo y máximo de letras.</td></tr>
+<tr><td><code>pattern</code></td><td>Una regla que tiene que cumplir el texto (expresión regular).</td></tr>
+</table></div>
+</section>
+
+<!-- ================= SEMANTICA ================= -->
+<section id="sem">
+<h2>7. HTML: vídeo, audio y estructura (HTML III)</h2>
+<p>Desde HTML5 el vídeo y el audio funcionan sin instalar nada.</p>
+<pre><code>&lt;video src="clase.mp4" controls width="400" poster="portada.jpg"&gt;&lt;/video&gt;
+&lt;audio src="cancion.mp3" controls&gt;&lt;/audio&gt;</code></pre>
+<ul>
+  <li><code>controls</code>: muestra los botones de play/pausa. <code>autoplay</code>: empieza solo. <code>loop</code>: se repite. <code>muted</code>: sin sonido. <code>poster</code>: imagen antes de que empiece.</li>
+  <li><code>&lt;source&gt;</code>: dentro del video/audio, para dar el mismo archivo en varios formatos. El navegador usa el primero que sepa leer.</li>
+  <li><code>&lt;canvas&gt;</code>: un lienzo en blanco para dibujar con JavaScript.</li>
+</ul>
+
+<h3>Etiquetas de estructura</h3>
+<p>Antes todo se hacía con <code>&lt;div&gt;</code>. HTML5 trae etiquetas con nombre para que se entienda qué es cada parte.</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 640 330" role="img" aria-label="Página típica: header arriba, nav debajo, main en el centro con una section que contiene artículos, aside a la derecha y footer abajo.">
+  <g font-size="14" text-anchor="middle" class="mono t">
+    <rect x="20" y="15" width="600" height="44" class="tint" stroke="currentColor"/><text x="320" y="42">&lt;header&gt;  logo y título</text>
+    <rect x="20" y="67" width="600" height="34" class="bg" stroke="currentColor"/><text x="320" y="89">&lt;nav&gt;  menú</text>
+    <rect x="20" y="109" width="440" height="160" class="bg" stroke="currentColor" stroke-dasharray="6 4"/>
+    <text x="30" y="128" text-anchor="start" font-size="12">&lt;main&gt; → &lt;section&gt;</text>
+    <rect x="35" y="138" width="130" height="118" class="tint" stroke="currentColor"/><text x="100" y="202">&lt;article&gt;</text>
+    <rect x="175" y="138" width="130" height="118" class="tint" stroke="currentColor"/><text x="240" y="202">&lt;article&gt;</text>
+    <rect x="315" y="138" width="130" height="118" class="tint" stroke="currentColor"/><text x="380" y="202">&lt;article&gt;</text>
+    <rect x="470" y="109" width="150" height="160" class="bg" stroke="currentColor"/><text x="545" y="190">&lt;aside&gt;</text>
+    <rect x="20" y="277" width="600" height="40" class="tint" stroke="currentColor"/><text x="320" y="302">&lt;footer&gt;  pie</text>
+  </g>
+</svg>
+</div>
+</figure>
+<div class="tbl"><table>
+<tr><th>Etiqueta</th><th>Qué es</th></tr>
+<tr><td><code>header</code></td><td>La cabecera: logo, título.</td></tr>
+<tr><td><code>nav</code></td><td>El menú de navegación.</td></tr>
+<tr><td><code>main</code></td><td>El contenido principal. <b>Solo puede haber uno.</b></td></tr>
+<tr><td><code>section</code></td><td>Una sección o apartado.</td></tr>
+<tr><td><code>article</code></td><td>Algo que se entiende solo y se podría poner en otra web: una noticia, un post, un comentario.</td></tr>
+<tr><td><code>aside</code></td><td>Contenido de al lado, relacionado pero no principal: barra lateral, anuncios.</td></tr>
+<tr><td><code>footer</code></td><td>El pie: autor, copyright, año.</td></tr>
+</table></div>
+</section>
+
+<!-- ================= CSS BASICO ================= -->
+<section id="css">
+<h2>8. CSS: lo básico (CSS I)</h2>
+<p><b>CSS</b> = Cascading Style Sheets (hojas de estilo en cascada). HTML dice <b>qué hay</b> en la página; CSS dice <b>cómo se ve</b>: colores, tamaños, posición. La versión actual es <b>CSS3</b>.</p>
+
+<h3>Cómo se escribe una regla</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 680 170" role="img" aria-label="Regla CSS: h1 es el selector, color es la propiedad, red es el valor. color dos puntos red punto y coma es una declaración.">
+  <text x="340" y="72" text-anchor="middle" font-size="28" class="mono t">h1 { color: red; }</text>
+  <g stroke="currentColor" fill="none" stroke-width="1.5">
+    <path d="M200 86 v14 h32 v-14"/>
+    <path d="M282 86 v14 h82 v-14"/>
+    <path d="M384 86 v14 h50 v-14"/>
+    <path d="M282 120 v14 h168 v-14"/>
+  </g>
+  <g font-size="14" text-anchor="middle" class="t">
+    <text x="216" y="122">selector</text>
+    <text x="323" y="116">propiedad</text>
+    <text x="409" y="116">valor</text>
+    <text x="366" y="156">declaración</text>
+  </g>
+  <text x="340" y="26" text-anchor="middle" font-size="14" class="s">"A todos los h1, ponles el color rojo"</text>
+</svg>
+</div>
+<figcaption><b>Selector</b>: a qué elementos afecta. <b>Propiedad</b>: qué cambias. <b>Valor</b>: cómo lo cambias. Varias declaraciones se separan con <code>;</code>. Los comentarios van así: <code>/* comentario */</code>.</figcaption>
+</figure>
+
+<h3>Los 3 sitios donde se puede poner CSS</h3>
+<pre><code>1. En línea (dentro de la etiqueta):
+   &lt;p style="color: red;"&gt;Hola&lt;/p&gt;
+
+2. Interno (en el &lt;head&gt; de la página):
+   &lt;style&gt;  p { color: red; }  &lt;/style&gt;
+
+3. Externo (en un archivo aparte, lo recomendado):
+   &lt;link rel="stylesheet" href="estilos.css"&gt;</code></pre>
+
+<h3>Reglas que empiezan por @</h3>
+<div class="tbl"><table>
+<tr><th>Regla</th><th>Para qué</th></tr>
+<tr><td><code>@import</code></td><td>Meter otro archivo CSS. Va al principio.</td></tr>
+<tr><td><code>@media</code></td><td>Estilos distintos según la pantalla (móvil, ordenador). Ver apartado 12.</td></tr>
+<tr><td><code>@font-face</code></td><td>Usar una letra que el ordenador no tiene.</td></tr>
+<tr><td><code>@charset</code></td><td>Decir la codificación: <code>@charset "UTF-8";</code></td></tr>
+<tr><td><code>@supports</code></td><td>Comprobar si el navegador entiende algo de CSS.</td></tr>
+<tr><td><code>@page</code></td><td>Estilos para cuando se imprime.</td></tr>
+</table></div>
+</section>
+
+<!-- ================= SELECTORES ================= -->
+<section id="sel">
+<h2>9. CSS: selectores (CSS I)</h2>
+<p>El selector es lo que va antes de las llaves: dice <b>a qué elementos</b> se aplica el estilo.</p>
+<div class="tbl"><table>
+<tr><th>Escribes</th><th>Se aplica a…</th></tr>
+<tr><td><code>*</code></td><td>Todos los elementos.</td></tr>
+<tr><td><code>p</code></td><td>Todos los párrafos.</td></tr>
+<tr><td><code>h1, p</code></td><td>Los h1 <b>y</b> los p (la coma separa).</td></tr>
+<tr><td><code>.rojo</code></td><td>Los que tienen <code>class="rojo"</code>. El <b>punto</b> = clase.</td></tr>
+<tr><td><code>#menu</code></td><td>El que tiene <code>id="menu"</code>. La <b>almohadilla</b> = id.</td></tr>
+<tr><td><code>p.rojo</code></td><td>Solo los párrafos con clase rojo.</td></tr>
+<tr><td><code>div p</code> (espacio)</td><td>Los p que están dentro de un div, aunque estén muy dentro.</td></tr>
+<tr><td><code>div &gt; p</code></td><td>Los p que son hijos <b>directos</b> del div.</td></tr>
+<tr><td><code>h1 + h2</code></td><td>El h2 que va <b>justo</b> después de un h1.</td></tr>
+<tr><td><code>h1 ~ h2</code></td><td><b>Todos</b> los h2 que van después de un h1 (mismo padre).</td></tr>
+</table></div>
+
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 700 240" role="img" aria-label="Ejemplo con un div que contiene un p hijo directo y un span que contiene otro p. div p selecciona los dos párrafos; div mayor que p solo el hijo directo.">
+  <g font-size="15" class="t">
+  <text x="20" y="28" class="mono">&lt;div&gt;</text>
+  <rect x="44" y="40" width="190" height="34" class="tint" stroke="currentColor"/><text x="56" y="63" class="mono">&lt;p&gt; hijo</text>
+  <text x="44" y="104" class="mono">&lt;span&gt;</text>
+  <rect x="68" y="116" width="190" height="34" class="tint" stroke="currentColor"/><text x="80" y="139" class="mono">&lt;p&gt; nieto</text>
+  <text x="44" y="176" class="mono">&lt;/span&gt;</text>
+  <text x="20" y="200" class="mono">&lt;/div&gt;</text>
+  <text x="330" y="40" font-weight="700" class="mono">div p</text>
+  <text x="330" y="63">✓ hijo</text>
+  <text x="330" y="139">✓ nieto</text>
+  <text x="500" y="40" font-weight="700" class="mono">div &gt; p</text>
+  <text x="500" y="63">✓ hijo</text>
+  <text x="500" y="139">✗ nieto (no es directo)</text>
+  </g>
+</svg>
+</div>
+<figcaption>El espacio llega a cualquier profundidad. El <code>&gt;</code> solo al primer nivel.</figcaption>
+</figure>
+
+<h3>Selectores de atributo</h3>
+<div class="tbl"><table>
+<tr><th>Escribes</th><th>Selecciona</th></tr>
+<tr><td><code>[target]</code></td><td>Los que tienen el atributo target.</td></tr>
+<tr><td><code>[target="_blank"]</code></td><td>Los que lo tienen con ese valor exacto.</td></tr>
+<tr><td><code>a[href^="https"]</code></td><td>Enlaces que <b>empiezan</b> por https.</td></tr>
+<tr><td><code>a[href$=".pdf"]</code></td><td>Enlaces que <b>terminan</b> en .pdf.</td></tr>
+<tr><td><code>a[href*="google"]</code></td><td>Enlaces que <b>contienen</b> google.</td></tr>
+<tr><td><code>[title~="flor"]</code></td><td>Que tienen la palabra suelta "flor".</td></tr>
+<tr><td><code>[lang|="es"]</code></td><td>Idioma que empieza por es (es, es-ES).</td></tr>
+</table></div>
+<p class="note">Truco: <code>^</code> = empieza, <code>$</code> = termina, <code>*</code> = contiene.</p>
+
+<h3>Pseudoclases y pseudoelementos</h3>
+<div class="two">
+<div class="def"><b>Pseudoclase  ( : )</b>El elemento entero, pero solo <b>en cierto momento o situación</b>.
+<ul>
+<li><code>a:hover</code> ratón encima</li>
+<li><code>:active</code> mientras haces clic</li>
+<li><code>:focus</code> campo seleccionado</li>
+<li><code>:visited</code> enlace ya visitado</li>
+<li><code>:first-child</code> el primer hijo</li>
+<li><code>:nth-child(2)</code> el segundo hijo</li>
+<li><code>:checked</code> casilla marcada</li>
+<li><code>:required</code> campo obligatorio</li>
+<li><code>:not(.x)</code> los que no son .x</li>
+</ul></div>
+<div class="def"><b>Pseudoelemento  ( :: )</b>Solo <b>un trozo</b> del elemento.
+<ul>
+<li><code>::first-letter</code> la primera letra</li>
+<li><code>::first-line</code> la primera línea</li>
+<li><code>::before</code> añadir algo delante</li>
+<li><code>::after</code> añadir algo detrás</li>
+<li><code>::selection</code> lo que seleccionas con el ratón</li>
+<li><code>::placeholder</code> el texto de ayuda</li>
+<li><code>::marker</code> el punto de la lista</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ================= CAJAS ================= -->
+<section id="box">
+<h2>10. CSS: cajas y posición (CSS II)</h2>
+<p>En CSS <b>todo elemento es una caja</b>.</p>
+
+<h3>El modelo de caja</h3>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 640 300" role="img" aria-label="Modelo de caja de fuera hacia dentro: margin, el espacio de fuera; border, el borde; padding, el relleno de dentro; content, el contenido.">
+  <rect x="20" y="20" width="600" height="260" class="bg" stroke="currentColor" stroke-dasharray="6 5"/>
+  <text x="36" y="46" font-size="15" class="t"><tspan font-weight="700">margin</tspan>  espacio de fuera, separa de las otras cajas</text>
+  <rect x="80" y="62" width="480" height="176" class="bg" stroke="currentColor" stroke-width="7"/>
+  <text x="100" y="94" font-size="15" class="t"><tspan font-weight="700">border</tspan>  el borde</text>
+  <rect x="110" y="106" width="420" height="118" class="tint" stroke="currentColor"/>
+  <text x="124" y="128" font-size="15" class="t"><tspan font-weight="700">padding</tspan>  relleno, espacio de dentro</text>
+  <rect x="190" y="140" width="260" height="68" class="bg" stroke="currentColor" stroke-width="2"/>
+  <text x="320" y="170" text-anchor="middle" font-size="16" font-weight="700" class="t">content</text>
+  <text x="320" y="192" text-anchor="middle" font-size="13" class="t">el contenido (width × height)</text>
+</svg>
+</div>
+<figcaption>Truco: <b>margin = fuera</b>, <b>padding = dentro</b>.</figcaption>
+</figure>
+<div class="def"><b>box-sizing</b>Por defecto (<code>content-box</code>), si pones <code>width: 200px</code> y luego padding y borde, la caja <b>crece</b> más de 200. Con <code>box-sizing: border-box</code> la caja mide 200 <b>contando</b> el padding y el borde. Es más fácil de calcular.</div>
+
+<h3>display: cómo se comporta la caja</h3>
+<div class="tbl"><table>
+<tr><th>Valor</th><th>Qué hace</th></tr>
+<tr><td><code>block</code></td><td>Como un bloque: fila entera. Respeta ancho y alto.</td></tr>
+<tr><td><code>inline</code></td><td>Como texto: va en la línea. <b>No hace caso a width ni height.</b></td></tr>
+<tr><td><code>inline-block</code></td><td>Va en la línea pero sí acepta ancho y alto.</td></tr>
+<tr><td><code>none</code></td><td>Lo esconde.</td></tr>
+<tr><td><code>flex</code></td><td>Caja flexible (apartado 12).</td></tr>
+</table></div>
+
+<h3>overflow: si el contenido no cabe</h3>
+<p><code>visible</code> se sale de la caja (por defecto) · <code>hidden</code> se corta · <code>scroll</code> sale barra · <code>auto</code> sale barra solo si hace falta.</p>
+
+<h3>position: dónde se coloca</h3>
+<div class="tbl"><table>
+<tr><th>Valor</th><th>Qué hace</th></tr>
+<tr><td><code>static</code></td><td>Lo normal, en su sitio. Ignora <code>top</code>, <code>left</code>…</td></tr>
+<tr><td><code>relative</code></td><td>Se mueve <b>desde donde estaba</b>. Los demás no se mueven.</td></tr>
+<tr><td><code>absolute</code></td><td>Se coloca respecto al <b>primer padre que tenga position</b> (que no sea static). Si no hay ninguno, respecto a toda la página.</td></tr>
+<tr><td><code>fixed</code></td><td>Pegado a la <b>pantalla</b>. Aunque hagas scroll, no se mueve.</td></tr>
+<tr><td><code>sticky</code></td><td>Normal hasta que llegas a él haciendo scroll; luego se queda pegado.</td></tr>
+</table></div>
+<ul>
+  <li><code>top</code>, <code>left</code>, <code>right</code>, <code>bottom</code>: cuánto se mueve.</li>
+  <li><code>float: left</code>: pone la caja a un lado y el texto la rodea. <code>clear: both</code>: lo siguiente va debajo, sin rodear.</li>
+  <li><code>z-index</code>: qué caja queda encima cuando se tapan. Número más alto = más arriba.</li>
+</ul>
+</section>
+
+<!-- ================= CASCADA ================= -->
+<section id="casc">
+<h2>11. CSS: si dos reglas chocan, ¿cuál gana? (CSS II)</h2>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 620 220" role="img" aria-label="Escalera: externo abajo, menos fuerza; interno en medio; en línea arriba, más fuerza. Por encima de todo, important.">
+  <g class="t">
+  <rect x="30" y="150" width="180" height="56" class="bg" stroke="currentColor" stroke-width="1.5"/><text x="120" y="176" text-anchor="middle" font-size="16" font-weight="700">Externo</text><text x="120" y="196" text-anchor="middle" font-size="13">archivo .css</text>
+  <rect x="210" y="100" width="180" height="106" class="bg" stroke="currentColor" stroke-width="1.5"/><text x="300" y="126" text-anchor="middle" font-size="16" font-weight="700">Interno</text><text x="300" y="146" text-anchor="middle" font-size="13">&lt;style&gt;</text>
+  <rect x="390" y="50" width="180" height="156" class="tint" stroke="currentColor" stroke-width="2"/><text x="480" y="76" text-anchor="middle" font-size="16" font-weight="700">En línea</text><text x="480" y="96" text-anchor="middle" font-size="13">style=""</text>
+  <rect x="390" y="10" width="180" height="32" class="mk" stroke="currentColor"/><text x="480" y="32" text-anchor="middle" font-size="14" font-weight="700" class="mono">!important</text>
+  <text x="30" y="40" font-size="14">← menos fuerza          más fuerza →</text>
+  </g>
+</svg>
+</div>
+<figcaption>Gana el que está <b>más cerca</b> de la etiqueta. <code>!important</code> gana a todo.</figcaption>
+</figure>
+<ul>
+  <li>Si dos reglas iguales están en el mismo sitio, <b>gana la última</b>. En <code>p { color: red; color: blue; }</code> sale azul.</li>
+  <li><b>Cascada</b>: puedes tener varias hojas de estilo a la vez; se suman, y si chocan se aplica la escalera de arriba.</li>
+  <li><b>Herencia</b>: los hijos copian algunos estilos del padre. Si pones color al <code>body</code>, todo el texto sale de ese color. <b>No todo se hereda</b>: los bordes y márgenes no.</li>
+  <li><code>inherit</code>: obliga a copiar el valor del padre.</li>
+</ul>
+</section>
+
+<!-- ================= RESPONSIVE ================= -->
+<section id="resp">
+<h2>12. Web adaptable al móvil (CSS III)</h2>
+<p><b>Diseño adaptable (responsive)</b>: una sola web que se ve bien en móvil, tablet y ordenador. Ventajas: solo hay que mantener una versión, se ve bien al girar el móvil y el servidor trabaja menos.</p>
+
+<h3>Media queries: "si la pantalla es así, aplica esto"</h3>
+<pre><code>@media screen and (max-width: 640px) {
+  .menu { background: blue; }       /* pantallas de hasta 640px: móvil */
+}
+@media screen and (min-width: 640px) and (max-width: 1280px) {
+  .menu { background: red; }        /* de 640 a 1280px: tablet */
+}
+@media screen and (min-width: 1280px) {
+  .menu { background: green; }      /* desde 1280px: ordenador */
+}</code></pre>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 680 130" role="img" aria-label="Regla de anchos: hasta 640 píxeles móvil, de 640 a 1280 tablet, desde 1280 ordenador.">
+  <g class="t">
+  <rect x="20" y="30" width="200" height="44" class="bg" stroke="currentColor"/><rect x="220" y="30" width="250" height="44" class="tint" stroke="currentColor"/><rect x="470" y="30" width="190" height="44" class="bg" stroke="currentColor"/>
+  <g font-size="15" text-anchor="middle"><text x="120" y="58">móvil</text><text x="345" y="58">tablet</text><text x="565" y="58">ordenador</text></g>
+  <g font-size="14" text-anchor="middle" class="mono"><text x="20" y="98">0</text><text x="220" y="98">640px</text><text x="470" y="98">1280px</text></g>
+  <text x="340" y="20" text-anchor="middle" font-size="13">ancho de la pantalla →</text>
+  </g>
+</svg>
+</div>
+<figcaption>Los <b>puntos de ruptura</b> (640, 1280) los decides tú; no hay unos oficiales.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Parte</th><th>Significa</th></tr>
+<tr><td><code>max-width: 640px</code></td><td><b>Hasta</b> 640px de ancho.</td></tr>
+<tr><td><code>min-width: 640px</code></td><td><b>Desde</b> 640px de ancho.</td></tr>
+<tr><td><code>screen</code> / <code>print</code> / <code>speech</code> / <code>all</code></td><td>Pantalla / impresora / lector de voz / todos.</td></tr>
+<tr><td><code>and</code></td><td>Se tienen que cumplir las dos condiciones.</td></tr>
+<tr><td>coma <code>,</code></td><td>Basta con que se cumpla una (como un "o").</td></tr>
+<tr><td><code>not</code> / <code>only</code></td><td>Lo contrario / solo si se cumple todo.</td></tr>
+<tr><td><code>orientation: portrait</code> / <code>landscape</code></td><td>Móvil en vertical / en horizontal.</td></tr>
+</table></div>
+
+<h3>Viewport: imprescindible en el móvil</h3>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+<p>Le dice al móvil: "usa el ancho real de tu pantalla y no hagas zoom al principio". Sin esta línea, el móvil enseña la web en pequeñito y las media queries no funcionan bien. <code>user-scalable=no</code> no deja hacer zoom.</p>
+
+<h3>Flexbox: colocar cajas en fila o columna</h3>
+<p>Pones <code>display: flex</code> en la caja de fuera (el <b>contenedor</b>) y sus hijos (los <b>ítems</b>) se colocan solos en fila.</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 660 270" role="img" aria-label="Contenedor flex con tres ítems en fila. Eje principal horizontal, se controla con justify-content. Eje secundario vertical, se controla con align-items.">
+  <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g class="t">
+  <text x="70" y="26" font-size="14" class="mono">.contenedor { display: flex; }</text>
+  <rect x="70" y="40" width="470" height="160" class="bg" stroke="currentColor" stroke-width="2"/>
+  <g font-size="15" text-anchor="middle">
+    <rect x="95" y="80" width="110" height="80" class="tint" stroke="currentColor"/><text x="150" y="125">ítem 1</text>
+    <rect x="250" y="80" width="110" height="80" class="tint" stroke="currentColor"/><text x="305" y="125">ítem 2</text>
+    <rect x="405" y="80" width="110" height="80" class="tint" stroke="currentColor"/><text x="460" y="125">ítem 3</text>
+  </g>
+  <line x1="70" y1="225" x2="535" y2="225" stroke="currentColor" stroke-width="2.5" marker-end="url(#a3)"/>
+  <text x="305" y="254" text-anchor="middle" font-size="15"><tspan font-weight="700">horizontal</tspan> → justify-content</text>
+  <line x1="570" y1="40" x2="570" y2="195" stroke="currentColor" stroke-width="2.5" marker-end="url(#a3)"/>
+  <text x="582" y="110" font-size="15" font-weight="700">vertical</text>
+  <text x="582" y="130" font-size="14">align-items</text>
+  </g>
+</svg>
+</div>
+<figcaption>Con <code>flex-direction: column</code> se ponen en columna y los ejes se cambian.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Propiedad</th><th>Qué hace</th><th>Valores</th></tr>
+<tr><td><code>flex-direction</code></td><td>Fila o columna</td><td><code>row</code> (por defecto), <code>column</code>, <code>row-reverse</code> (al revés), <code>column-reverse</code></td></tr>
+<tr><td><code>flex-wrap</code></td><td>Si no caben, ¿bajan a otra fila?</td><td><code>nowrap</code> (no), <code>wrap</code> (sí)</td></tr>
+<tr><td><code>justify-content</code></td><td>Reparte en horizontal</td><td><code>flex-start</code>, <code>flex-end</code>, <code>center</code>, <code>space-between</code> (espacio solo entre ellos), <code>space-around</code> (también en los bordes)</td></tr>
+<tr><td><code>align-items</code></td><td>Coloca en vertical</td><td><code>flex-start</code> (arriba), <code>flex-end</code> (abajo), <code>center</code>, <code>stretch</code> (estirar)</td></tr>
+<tr><td><code>flex-grow</code></td><td>Cuánto crece cada ítem para llenar el hueco</td><td>Un número. Si todos tienen 1, se reparten igual</td></tr>
+</table></div>
+
+<h3>Medidas</h3>
+<div class="tbl"><table>
+<tr><th>Unidad</th><th>Qué es</th><th>Ejemplo</th></tr>
+<tr><td><code>px</code></td><td>Fija, siempre igual.</td><td>16px</td></tr>
+<tr><td><code>em</code></td><td>Relativa a la letra del <b>padre</b>.</td><td>Padre 16px → 2em = 32px</td></tr>
+<tr><td><code>rem</code></td><td>Relativa a la letra de la página (<code>&lt;html&gt;</code>), normalmente 16px.</td><td>2rem = 32px siempre</td></tr>
+<tr><td><code>vw</code></td><td>% del ancho de la pantalla.</td><td>50vw = media pantalla de ancho</td></tr>
+<tr><td><code>vh</code></td><td>% del alto de la pantalla.</td><td>100vh = toda la altura</td></tr>
+</table></div>
+
+<h3>Imágenes que se adaptan</h3>
+<ul>
+  <li><code>img { max-width: 100%; }</code>: si no cabe, se hace pequeña; si sobra sitio, no crece más de su tamaño real. <b>Es la buena.</b></li>
+  <li><code>img { width: 100%; }</code>: siempre ocupa todo el ancho, aunque se agrande y se vea pixelada.</li>
+  <li><code>srcset</code>: das varias versiones de la foto y el navegador elige la que mejor va a esa pantalla. El tamaño se escribe con <b>w</b>: <code>foto-peque.jpg 320w, foto-grande.jpg 800w</code>.</li>
+</ul>
+</section>
+
+<!-- ================= CLAVE ================= -->
+<section id="clave">
+<h2>13. Lo que no puedes olvidar</h2>
+<ol>
+  <li>HTML <b>no</b> es un lenguaje de programación.</li>
+  <li>SGML y XML son <b>metalenguajes</b> (sirven para crear lenguajes). HTML es <b>híbrido</b>.</li>
+  <li>HTML 2.0 → IETF. Desde HTML 3.2 → W3C. HTML5 → 2014.</li>
+  <li><code>meta name</code> es para Google; <code>meta http-equiv</code> es para el navegador.</li>
+  <li><code>&lt;label for="x"&gt;</code> va con el <b>id</b> del campo.</li>
+  <li>Radios del mismo grupo = mismo <b>name</b>.</li>
+  <li><code>disabled</code> no se envía; <code>readonly</code> sí, pero no se puede cambiar.</li>
+  <li>Solo un <code>&lt;main&gt;</code> y un <code>&lt;title&gt;</code>. El <code>id</code> no se repite; la <code>class</code> sí.</li>
+  <li>En CSS: punto = clase, almohadilla = id.</li>
+  <li>Espacio = dentro a cualquier nivel; <code>&gt;</code> = hijo directo; <code>+</code> = justo después; <code>~</code> = cualquiera después.</li>
+  <li><code>:</code> = pseudoclase (un momento: <code>:hover</code>). <code>::</code> = pseudoelemento (un trozo: <code>::first-letter</code>).</li>
+  <li>Prioridad: en línea &gt; interno &gt; externo. Empate: gana la última. <code>!important</code> gana a todo.</li>
+  <li>margin = fuera; padding = dentro.</li>
+  <li><code>inline</code> no hace caso al ancho ni al alto. <code>static</code> no hace caso a top/left.</li>
+  <li><code>fixed</code> = pegado a la pantalla. <code>absolute</code> = respecto al padre que tenga position.</li>
+  <li>em = según el padre; rem = según la página.</li>
+  <li>Flexbox: <code>justify-content</code> = horizontal; <code>align-items</code> = vertical (si va en fila).</li>
+  <li>Markdown: para bajar de línea, <b>dos espacios</b> y Enter.</li>
+</ol>
+<p class="note">Erratas de los PDFs: el color del texto es <code>color</code> (no existe <code>font-color</code>), y <code>:required</code> selecciona los campos que <b>sí</b> son obligatorios.</p>
+</section>
+</main>

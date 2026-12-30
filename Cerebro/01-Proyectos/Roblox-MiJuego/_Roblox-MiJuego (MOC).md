@@ -9,9 +9,9 @@ estado: en-progreso
 **Vuelve a:** [[🧠 Inicio]]
 
 ## Qué es
-- Género: 
-- Público: 
-- Idea en una frase: 
+- Género:  Incremental
+- Público:  Todavia no
+- Idea en una frase:  Esta ya casi hecho, pero le falta pulir cosas
 
 ## Sistemas
 - [[Bucle principal]]: qué hace el jugador cada minuto

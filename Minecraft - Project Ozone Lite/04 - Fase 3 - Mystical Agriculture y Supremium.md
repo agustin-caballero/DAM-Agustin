@@ -26,18 +26,18 @@ Hay **dos tipos de semilla** y se confunden fácil:
 
 | Material | Solo la armadura | Toda la línea de quests | Tienes |
 |---|---|---|---|
-| Mithril (Mana Infused Ingot) | 125 | ~182 | 0 |
-| Prosperidad | 500 | ~650, más los cristales | 89 |
-| Esencia de Inferium (directa) | 500 | ~660 | 124 |
+| Mithril (Mana Infused Ingot) | 125 | ~182 | 271 menas ✓ |
+| Prosperidad | 500 | ~650, más los cristales | 3050 ✓ |
+| Esencia de Inferium (directa) | 500 | ~660 | 3411 |
 | Esencia de Prudentium | 400 | ~533 | 0 |
 | Esencia de Intermedium | 300 | ~405 | 0 |
 | Esencia de Superium | 200 | ~277 | 0 |
-| Esencia de Supremium | 100 | ~162 (+20 de la Piedra Filosofal) | 6 |
-| Diamantes | 132, más 1 por cristal | igual | 90 |
-| Cráneos de wither | 12 | 12 | 2 |
-| Cuero | 60 | 60 | 31 |
-| Oro | 176 | 176 | 567 ✓ |
-| Esmeraldas | 24 | 24 | 226 ✓ |
+| Esencia de Supremium | 100 | ~162 (+20 de la Piedra Filosofal) | 0, más 1 lingote |
+| Diamantes | 132, más 1 por cristal | igual | 632, más 173 menas del Nether ✓ |
+| Cráneos de wither | 12 | 12 | 7 |
+| Cuero | 60 | 60 | 204 ✓ |
+| Oro | 176 | 176 | 836 ✓ |
+| Esmeraldas | 24 | 24 | 235 ✓ |
 | Bloques de lapislázuli | 16 | 16 | 258 ✓ |
 | Estrellas del Nether | 4 | 5 | 114 ✓ |
 
@@ -48,7 +48,7 @@ Hay **dos tipos de semilla** y se confunden fácil:
 | Forma | Inferium total | Withers |
 |---|---|---|
 | Todo convirtiendo | ~45.300 | 0 |
-| Sacando el Supremium de los withers | **~19.700** | ~47 (ya tienes 6 esencias) |
+| Sacando el Supremium de los withers | **~19.700** | 50 |
 
 Puedes mezclar: **cada wither te ahorra 512 de Inferium**.
 
@@ -57,9 +57,11 @@ Puedes mezclar: **cada wither te ahorra 512 de Inferium**.
   - Con tu pico (Fortune III): unas **2.600 menas** si usas withers, o unas 5.900 si no.
   - El Digital Miner lo hace solo, pero sin Fortune: calcula más o menos el doble de menas.
 - [ ] **Menas de prosperidad:** con unas 70 u 80 y Fortune III tienes para la armadura.
-- [ ] **Granja de Inferium Seeds**, de apoyo:
-  - Tier 1: 8 de esencia de Inferium + 1 semilla de trigo
-  - Tiers siguientes: 8 esencias de **ese** tier + las Inferium Seeds del tier anterior
+- [x] **Granja de Inferium Seeds en tu huerto.** En `-55 84 -616` tienes un **Growth Crystal Tier 3**, que acelera los cultivos en un 9×9:
+  - **Farming Station** (EnderIO) en `-55 85 -616`, encima del cristal, con Diamond Hoe (Unbreaking III). Sin capacitor ya cubre 7×7. Cada hueco de semillas sirve a un cuarto del huerto. Cosecha, replanta y va llenando los huecos con las semillas extra.
+  - No uses el Harvester y el Planter de MineFactory Reloaded: piden láminas de su propio plástico y las de HDPE no valen.
+  - Conduits: Item desde `-64 86 -592` y Energy desde `-63 86 -598`, por y 87. En `-55 86 -616`, cara de abajo: **Extract** y **Always active**. Plano en la [página de la base](https://claude.ai/artifact/6FjvLk2p4zvsmJgz77Z51W), pestaña **Granja de Inferium**.
+  - Empieza con 1 semilla de tier 3. Cada cosecha da 3 o 4 de Inferium por planta, y 1 de cada 6 da una semilla extra.
 - [ ] **Mobs:** cada mob que mates tiene un 20% de soltar 1 de Inferium.
 
 ## 3.4 Farmear withers
@@ -83,9 +85,9 @@ Con tu espada de 999 de daño es viable. Cada wither te da 2 de Supremium y much
 ## 3.6 Lingotes (6 quests)
 | Lingote | Receta |
 |---|---|
-| **Base Essence Ingot** | 4 de prosperidad en cruz + 1 de mithril → ✅ *Base Mystical Ingot* |
-| **Inferium** | 4 de esencia de Inferium en cruz + Base Essence Ingot → ✅ |
-| **Prudentium, Intermedium, Superium y Supremium** | 4 esencias de ese tier en cruz + el lingote del tier anterior → ✅ una quest cada uno |
+| **Base Essence Ingot** | 4 de prosperidad en cruz + 1 de mithril → ✅ *Base Mystical Ingot* (hecha) |
+| **Inferium** | 4 de esencia de Inferium en cruz + Base Essence Ingot → ✅ (hecha) |
+| **Prudentium, Intermedium, Superium y Supremium** | 4 esencias de ese tier en cruz + el lingote del tier anterior → ✅ una quest cada uno (hechas) |
 
 Para la armadura necesitas fabricar, contando los que se gastan en el siguiente tier:
 
@@ -98,9 +100,9 @@ Para la armadura necesitas fabricar, contando los que se gastan en el siguiente 
 | Supremium | 21 |
 
 ## 3.7 Crafting Seeds (6 quests)
-- [ ] **Base Crafting Seed:** 4 de prosperidad en cruz + 1 semilla de trigo
-- [ ] **Tier 1:** 4 de Inferium en cruz + la Base
-- [ ] **Tier 2 a 5:** 4 esencias de ese tier en cruz + la Crafting Seed anterior
+- [x] **Base Crafting Seed:** 4 de prosperidad en cruz + 1 semilla de trigo
+- [x] **Tier 1:** 4 de Inferium en cruz + la Base
+- [x] **Tier 2 a 5:** 4 esencias de ese tier en cruz + la Crafting Seed anterior
 
 Con **una sola** que vayas mejorando completas las 6. La última da una vida extra.
 
@@ -130,7 +132,7 @@ Cada pieza = **pieza del tier anterior + 1 núcleo + lingotes de ese tier** (cas
 - [ ] Haz un set de **diamante** como base y sigue llevando la Obsidiana Refinada. La de diamante se hace rodeando la pieza de hierro con diamantes.
 - [ ] Sube pieza a pieza.
 - [ ] ✅ **Supremium Armor** es de tipo **fabricar**: haz las piezas de Supremium **después** de completar *Supremium Ingot*, o no contarán.
-- [ ] **No encantes nada hasta el final**: al mejorar una pieza se pierden los encantamientos.
+- [ ] **No encantes el set que vas mejorando hasta llegar a Supremium**: al mejorar una pieza se pierden los encantamientos. La Obsidiana Refinada que llevas puesta sí te conviene encantarla, porque no la vas a mejorar.
 
 | Set | Armadura | Dureza por pieza | Extra |
 |---|---|---|---|
@@ -157,14 +159,15 @@ Recetas del modpack. Las de Mystical llevan **4 lingotes del tier**, la regadera
 
 ## 3.11 Hornos (6 quests)
 Cada horno = horno anterior en el centro + **3 lingotes del tier** + **1 bloque de esencia** del tier (9 esencias) + **4 de mithril** en las esquinas.
-- [ ] Horno normal → Inferium → Prudentium → Intermedium → Superium → Supremium
+- [x] Horno normal → Inferium
+- [x] Inferium → Prudentium → Intermedium → Superium → Supremium
 - [ ] **Ultimate Furnace:** Supremium Furnace en el centro, 2 lingotes de Supremium a los lados, 1 estrella del Nether arriba, 1 bloque de esencia de Supremium abajo y 4 **Wither Skeleton Charm Fragment** (Reliquary) en las esquinas. Da una vida extra y un Zenith Furnace.
 
 ## 3.12 El resto de la línea
-- [ ] **Esencias** (4 quests): ten a la vez 32 de Prudentium, 16 de Intermedium, 8 de Superium y 4 de Supremium.
+- [x] **Esencias** (4 quests): ten a la vez 32 de Prudentium, 16 de Intermedium, 8 de Superium y 4 de Supremium.
   - **La de Supremium pide completar antes las otras tres.** Tú ya tienes 6.
-- [ ] **Manzanas** de Prudentium a Supremium (JEI): 4 quests
-- [ ] **Mystical Tool Rod** (JEI): da 4 lingotes de Soulium
+- [x] **Manzanas** de Prudentium a Supremium (JEI): 4 quests
+- [x] **Mystical Tool Rod** (JEI): da 4 lingotes de Soulium
 - [ ] **Karat Carrots**: las 7 zanahorias de Karat Garden. Se plantan **sobre bloques de almacenamiento**, como un bloque de hierro.
 
 ## Orden que te recomiendo

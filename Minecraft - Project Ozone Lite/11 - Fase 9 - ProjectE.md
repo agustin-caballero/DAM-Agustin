@@ -1,7 +1,7 @@
-# Fase 9: ProjectE → armadura Gem (18 quests: 16 posibles)
+# Fase 9: ProjectE → armadura Gem (18 quests)
 Vuelve al [README](README.md) · Antes: [Fase 8](10%20-%20Fase%208%20-%20Draconic%20Evolution.md) · Siguiente: [Fase 10](12%20-%20Fase%2010%20-%20Avaritia%20(final).md)
 
-❌ *Energy Condenser* y *Energy Condenser Too* no se pueden hacer: el modpack quita los condensadores Mk1 y Mk2.
+Las 18 se pueden hacer. Los dos **Energy Condenser** se hacen por **fusión** (apartado 6).
 
 ## 1. Piedra Filosofal (la llave de toda la línea)
 Se hace en la **Extreme Crafting Table** de Avaritia (9×9). Ya la tienes: quest *Dire Crafting*.
@@ -23,7 +23,7 @@ Se hace en la **Extreme Crafting Table** de Avaritia (9×9). Ya la tienes: quest
 - [ ] **Book of Knowledge** (da vida extra) y **Alchemical Bag** (JEI)
 - [ ] **Klein Star**: Klein Star **Omega** (`klein_star:5`). Receta del modpack: **cada nivel = 4 del anterior** en cuadrado 2×2.
   - Ein → Zwei → Drei → Vier → Sphere → Omega
-  - Necesitas 1024 Klein Star Ein en total. La Omega hace falta para la Gem Armor.
+  - Necesitas 1024 Klein Star Ein por cada Omega. La Gem Armor lleva **una Omega por pieza**: 4 en total.
 - [ ] **SRG**: Swiftwolf's Rending Gale (JEI). Da vuelo con EMC de una Klein Star.
 - [ ] **Alchemical Chest** (receta del modpack):
   - Arriba: 3 Covalence Dust (Low, Medium y High)
@@ -80,9 +80,17 @@ Se hace en la **Extreme Crafting Table** de Avaritia (9×9). Ya la tienes: quest
   - **Philosopher's Katar**
   - **Philosopher's Pickaxe**
 - [ ] **Red Matter Armor**: pieza de Dark Matter + Red Matter (JEI). Es más resistente que la de Dark Matter, pero la descripción de la quest avisa de que es débil a caídas y explosiones.
-- [ ] **Gem Armor** (da vida extra). Es la mejor armadura que se puede hacer y **da vuelo**.
+- [ ] **Gem Armor** (da vida extra). **Da vuelo**, y cada pieza sirve de base para la Wyvern ([Fase 8](10%20-%20Fase%208%20-%20Draconic%20Evolution.md)). La mejor del modpack es la Infinity.
   - **Grebas (receta del modpack):** Red Matter Leggings + **Klein Star Omega** + **Black Hole Band** + **Magnet Ring** de Botania
   - El resto de piezas: receta normal (JEI). Todas llevan una Klein Star Omega.
 
-## Imposibles
-- ❌ **Energy Condenser** (Mk1) y ❌ **Energy Condenser Too** (Mk2): no hay receta.
+## 6. Energy Condenser (receta del modpack, por fusión)
+Duplican objetos a cambio de EMC. Hacen falta inyectores de nivel **Draconic** o superior ([Fase 8](10%20-%20Fase%208%20-%20Draconic%20Evolution.md)).
+- [ ] **Energy Condenser** (Mk1), 500.000 RF:
+  - En el centro: 1 **Alchemical Chest**
+  - 4 Dark Matter, 4 Red Matter, 1 Obsidian Chest y 1 Crystal Chest (los dos de Iron Chests)
+- [ ] **Energy Condenser Too** (Mk2), 1.000.000 RF:
+  - En el centro: 1 **Energy Condenser Mk1**
+  - 4 bloques de Dark Matter, 4 bloques de Red Matter, 1 Personal Chest (Mekanism), 1 Ender Chest (EnderStorage) y 1 ME Chest (AE2)
+
+**No los dejes para el final**: el Infinity Catalyst vale 700.000 de EMC y el Neutron Collector 3.166.720, así que el condensador te los puede duplicar. Es lo que hace viable la armadura Infinity ([Fase 10](12%20-%20Fase%2010%20-%20Avaritia%20(final).md)).
