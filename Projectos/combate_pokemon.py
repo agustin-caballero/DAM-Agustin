@@ -1,9 +1,10 @@
 import random
-pokemons = {"squirtle": {"damage":25,"health":100},
-            "bulbasaur": {"damage":15,"health":200}}
+pokemons = {"squirtle": {"damage":42,"health":100,"potions":3,"tipo":"agua"},
+            "bulbasaur": {"damage":15,"health":200,"potions":4,"tipo":"planta"}}
 running = True
 ganador = 0
 ataque = 0
+
 def atacar(x,y):
     x = x - y
     if x < 0:
@@ -22,10 +23,10 @@ def hidrobomba(x):
         return 0
 while running:
     for pokemon in pokemons:
-        print("Tenemos el pokemon llamado " + pokemon + " con vida " + str(pokemons[pokemon]["health"]) + " y con daño " + str(pokemons[pokemon]["damage"]))
+        print("Tenemos el pokemon llamado " + pokemon + " con vida " + str(pokemons[pokemon]["health"]) + " y con daño " + str(pokemons[pokemon]["damage"]) + " y tipo " + pokemons[pokemon]["tipo"])
     while (pokemons["bulbasaur"]["health"] > 0 and pokemons["squirtle"]["health"] > 0): 
         try:
-            pregunta = int(input("Elige ataque (1 Placaje, 2 Hidrobomba): "))
+            pregunta = int(input("Elige ataque (1 Placaje, 2 Hidrobomba, 3 Poción (quedan " + str(pokemons["squirtle"]["potions"]) + " )): "))
         except ValueError:
             print("Ese ataque no existe")
             continue            
@@ -34,26 +35,56 @@ while running:
         elif pregunta == 2:
             ataque = ataquerandom(pokemons["squirtle"]["damage"],0)
             ataque = hidrobomba(ataque)
+        elif pregunta == 3: 
+            if pokemons["squirtle"]["potions"] > 0:
+                print("Squirtle se cura 40")
+                pokemons["squirtle"]["health"] += 40
+                pokemons["squirtle"]["potions"] -= 1
+            else:
+                print("No tienes pociones, no puedes usarlo")
+                continue
+            if pokemons["squirtle"]["health"] > 100:
+                 pokemons["squirtle"]["health"] = 100
+            print("Squirtle tiene " + str(pokemons["squirtle"]["health"]) + " de vida ahora mismo")
         else:
             print("Ese ataque no existe")
             continue
-        if not ataque == 0:
-            print("Squirtle quita ahora mismo " + str(ataque))
-            pokemons["bulbasaur"]["health"] = atacar(pokemons["bulbasaur"]["health"],ataque)
-        else: 
-            print("Squirtle ha fallado")
-        if pokemons["bulbasaur"]["health"] > 0:
-            ataque = ataquerandom(pokemons["bulbasaur"]["damage"],0)
-            print("Bulbasaur quita ahora mismo " + str(ataque))
-            pokemons["squirtle"]["health"] = atacar(pokemons["squirtle"]["health"],ataque)
+        if pregunta in (1,2):
+            if not ataque == 0:
+                if pokemons["squirtle"]["tipo"] == "agua" and pregunta == 2:
+                    ataque = ataque // 2
+                    print("Squirtle quita ahora mismo " + str(ataque))
+                    print("No es muy eficaz....")
+                if pregunta == 1:
+                    print("Squirtle quita ahora mismo " + str(ataque))
+                pokemons["bulbasaur"]["health"] = atacar(pokemons["bulbasaur"]["health"],ataque)
+            else: 
+                print("Squirtle ha fallado")
+        if pokemons["bulbasaur"]["health"] > 0 and pokemons["squirtle"]["tipo"] == "agua":
+            print("Bulbasaur tiene de vida: " + str(pokemons["bulbasaur"]["health"]))
+            if pokemons["bulbasaur"]["health"] < 50 and pokemons["bulbasaur"]["potions"] > 0:
+                print("Bulbasaur se cura!")
+                pokemons["bulbasaur"]["potions"] -= 1
+                pokemons["bulbasaur"]["health"] += 40
+                print("Bulbasaur tiene de vida ahora: " + str(pokemons["bulbasaur"]["health"]) + " y le quedan " + str(pokemons["bulbasaur"]["potions"]) + " pociones")
+            else:
+                print("Bulbasaur va a atacar!")
+                ataque = ataquerandom(pokemons["bulbasaur"]["damage"],0) * 2
+                print("Bulbasaur quita ahora mismo " + str(ataque))
+                pokemons["squirtle"]["health"] = atacar(pokemons["squirtle"]["health"],ataque)
+                print("Es super eficaz!")
+
         print("Bulbasaur tiene " + str(pokemons["bulbasaur"]["health"]) + " vida ahora mismo")
         print("Squirtle tiene " + str(pokemons["squirtle"]["health"]) + " vida ahora mismo")
+
         if pokemons["squirtle"]["health"] <= 0:
             ganador = "Bulbasaur"
             running = False
             break
+
         if pokemons["bulbasaur"]["health"] <= 0:
             ganador = "Squirtle"
             running = False
             break
+
 print("Ha ganado " + ganador)
