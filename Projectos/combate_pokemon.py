@@ -1,10 +1,9 @@
 import random
 pokemons = {"squirtle": {"damage":42,"health":100,"potions":3,"tipo":"agua"},
             "bulbasaur": {"damage":15,"health":200,"potions":4,"tipo":"planta"}}
-running = True
-ganador = 0
-ataque = 0
-
+def enseñar_pokemons(pokemona):
+    for pokemon in pokemona:
+        print("Tenemos el pokemon llamado " + str(pokemon) + " con vida " + str(pokemona[pokemon]["health"]) + " y con daño " + str(pokemona[pokemon]["damage"]) + " y tipo " + pokemona[pokemon]["tipo"])
 def atacar(x,y):
     x = x - y
     if x < 0:
@@ -21,9 +20,11 @@ def hidrobomba(x):
         return x * 2
     else:
         return 0
-while running:
-    for pokemon in pokemons:
-        print("Tenemos el pokemon llamado " + pokemon + " con vida " + str(pokemons[pokemon]["health"]) + " y con daño " + str(pokemons[pokemon]["damage"]) + " y tipo " + pokemons[pokemon]["tipo"])
+def ganador(x): 
+    print("Ha ganado " + str(x))
+def main():
+    ataque = 0
+    enseñar_pokemons(pokemons)
     while (pokemons["bulbasaur"]["health"] > 0 and pokemons["squirtle"]["health"] > 0): 
         try:
             pregunta = int(input("Elige ataque (1 Placaje, 2 Hidrobomba, 3 Poción (quedan " + str(pokemons["squirtle"]["potions"]) + " )): "))
@@ -44,7 +45,7 @@ while running:
                 print("No tienes pociones, no puedes usarlo")
                 continue
             if pokemons["squirtle"]["health"] > 100:
-                 pokemons["squirtle"]["health"] = 100
+                pokemons["squirtle"]["health"] = 100
             print("Squirtle tiene " + str(pokemons["squirtle"]["health"]) + " de vida ahora mismo")
         else:
             print("Ese ataque no existe")
@@ -78,13 +79,11 @@ while running:
         print("Squirtle tiene " + str(pokemons["squirtle"]["health"]) + " vida ahora mismo")
 
         if pokemons["squirtle"]["health"] <= 0:
-            ganador = "Bulbasaur"
-            running = False
+            ganador("Bulbasaur")
             break
-
         if pokemons["bulbasaur"]["health"] <= 0:
-            ganador = "Squirtle"
-            running = False
+            ganador("Squirtle")
             break
 
-print("Ha ganado " + ganador)
+if __name__ == "__main__":
+    main()
