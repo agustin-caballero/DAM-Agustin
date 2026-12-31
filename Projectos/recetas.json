@@ -1,0 +1,15 @@
+{
+    "Cofre" : [
+        ["Madera",8]
+    ],
+    "Pico de Madera" : [
+        ["Madera",3],
+        ["Palo",2]
+    ],
+    "Mesa Crafteo" : [
+        ["Madera",4]
+    ],
+    "Horno" : [
+        ["Cobblestone",8]
+    ]
+}
