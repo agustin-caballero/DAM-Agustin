@@ -1,6 +1,6 @@
 import random
 pokemons = {"squirtle": {"damage":42,"health":100,"potions":3,"tipo":"agua"},
-            "bulbasaur": {"damage":15,"health":200,"potions":4,"tipo":"planta"}}
+            "bulbasaur": {"damage":10,"health":200,"potions":4,"tipo":"planta"}}
 def enseñar_pokemons(pokemona):
     for pokemon in pokemona:
         print("Tenemos el pokemon llamado " + str(pokemon) + " con vida " + str(pokemona[pokemon]["health"]) + " y con daño " + str(pokemona[pokemon]["damage"]) + " y tipo " + pokemona[pokemon]["tipo"])
