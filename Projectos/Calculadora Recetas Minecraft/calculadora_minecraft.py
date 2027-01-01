@@ -2,6 +2,7 @@ import json
 
 with open("recetas.json") as f:
     recetas = json.load(f)
+
 def main():
     while True:
         pregunta = input("Que bloque quieres craftear? ")
